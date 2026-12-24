@@ -13,6 +13,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/caio-cesar-ponte/",
   github: "https://github.com/ccpnexatech",
   photo: "/caio.jpg",
+  portrait: "/caio-retrato.jpg",
   availability: {
     pt: "Aberto a vagas full-stack, front-end ou mobile, com foco em times internacionais, trabalhando de Fortaleza.",
     en: "Open to full-stack, front-end or mobile roles, focused on international teams, working from Fortaleza, Brazil.",
@@ -29,7 +30,6 @@ export type Chapter = {
   title: L;
   lede: L;
   body: L[];
-  quote?: { text: L; by: L };
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -64,10 +64,6 @@ export const CHAPTERS: Chapter[] = [
         en: "I set up internal technical training (materials, mentoring and documented standards) and the team's code-review practice.",
       },
     ],
-    quote: {
-      text: { pt: "Programa muito bem, sem precisar repetir a orientação.", en: "Codes very well, without needing guidance repeated." },
-      by: { pt: "Avaliação da liderança, 2026", en: "Leadership review, 2026" },
-    },
   },
   {
     n: "03",
@@ -360,8 +356,28 @@ export const ALL_PROJECTS: Project[] = [
   { name: "FIDC · Onboarding de cedentes", desc: { pt: "Do discovery à API homologada, com regras ligadas à CVM 175", en: "From discovery to an approved API, with rules tied to CVM 175" }, stack: "NestJS · OpenAPI · SQL · Newman", url: "https://github.com/ccpnexatech/fidc-onboarding-cedente", status: { pt: "Em andamento", en: "In progress" } },
   { name: "TransparênciaBR", desc: { pt: "API de inteligência empresarial com dados públicos", en: "Business-intelligence API on public data" }, stack: "Java 21 · Spring Boot · Redis", status: { pt: "Beta privado", en: "Private beta" } },
   { name: "Guia de Ativação", desc: { pt: "Ficha PDF → YAML → guia passo a passo para ativação de apps", en: "PDF form → YAML → step-by-step app activation guide" }, stack: "Python · YAML · LaTeX", status: { pt: "Uso interno", en: "Internal use" } },
-  { name: "Este portfólio", desc: { pt: "Next.js + Remotion, com testes de acessibilidade no CI", en: "Next.js + Remotion, with accessibility tests in CI" }, stack: "Next.js · Remotion · Playwright", url: "https://github.com/ccpnexatech/ccp-nexatech-site", status: { pt: "Publicado", en: "Live" } },
+  { name: "Este portfólio", desc: { pt: "Next.js + Remotion, com testes de acessibilidade no CI", en: "Next.js + Remotion, with accessibility tests in CI" }, stack: "Next.js · Remotion · Playwright", url: "https://github.com/ccpnexatech/caio-ponte", status: { pt: "Publicado", en: "Live" } },
   { name: "LeadFlow", desc: { pt: "Ferramenta open source de prospecção no LinkedIn", en: "Open-source LinkedIn prospecting tool" }, stack: "JavaScript · Brave Search API", url: "https://github.com/ccpnexatech/leadflow", status: { pt: "Open source", en: "Open source" } },
+];
+
+// ---------- Resultados que dá para conferir ou explicar em entrevista ----------
+export const RESULTS: { value: string; text: L; source: L; url?: string }[] = [
+  { value: "21", text: { pt: "apps de clientes publicados a partir de um código só", en: "client apps shipped from a single codebase" }, source: { pt: "Itarget Tecnologia, App Store e Google Play", en: "Itarget Tecnologia, App Store and Google Play" } },
+  { value: "+99%", text: { pt: "dos usuários de Android sem falhas, na semana em que o uso de um app cresceu 10 vezes", en: "of Android users crash-free, in the week one app's usage grew 10 times" }, source: { pt: "Itarget Tecnologia, Firebase Crashlytics", en: "Itarget Tecnologia, Firebase Crashlytics" } },
+  { value: "608", text: { pt: "testes automáticos no OFIX, da regra de negócio à tela", en: "automated tests in OFIX, from the business rule to the screen" }, source: { pt: "Código aberto no GitHub", en: "Open source on GitHub" }, url: "https://github.com/ccpnexatech/ofix" },
+];
+
+// ---------- IA no processo ----------
+export const AI_STEPS: { title: L; text: L }[] = [
+  { title: { pt: "Eu decido", en: "I decide" }, text: { pt: "A regra, as opções e o que não pode mudar. Escolha importante vira registro.", en: "The rule, the options and what can't change. Important choices are written down." } },
+  { title: { pt: "A IA executa", en: "AI executes" }, text: { pt: "Lê o projeto, escreve a primeira versão, testa e procura o que faltou.", en: "It reads the project, writes the first version, tests it and looks for gaps." } },
+  { title: { pt: "Eu confiro", en: "I check" }, text: { pt: "Leio a diferença, quebro de propósito e só então publico.", en: "I read the diff, break it on purpose and only then ship." } },
+];
+
+export const AI_WORK: { name: string; text: L; url?: string }[] = [
+  { name: "mcp-sgs", text: { pt: "Servidor MCP com 13 ferramentas, que leva dados oficiais do Banco Central a assistentes de IA", en: "MCP server with 13 tools that brings official Brazilian Central Bank data to AI assistants" }, url: "https://github.com/ccpnexatech/mcp-sgs" },
+  { name: "nexa-skills", text: { pt: "49 skills abertas que ensinam o meu processo ao Claude", en: "49 open skills that teach Claude my process" }, url: "https://github.com/ccpnexatech/nexa-skills" },
+  { name: "Outlier AI", text: { pt: "Mais de 120 tarefas de treinamento de modelos de linguagem", en: "More than 120 language model training tasks" } },
 ];
 
 // ---------- Rotina de trabalho (reflete o fluxo real no iGit) ----------
@@ -372,20 +388,21 @@ export const DAILY = [
   { when: { pt: "Construção", en: "Building" }, what: { pt: "Telas fiéis ao design em React e React Native, com estados de carregamento, erro e vazio.", en: "Design-faithful screens in React and React Native, with loading, error and empty states." }, tools: ["React Native", "React", "TypeScript"] },
   { when: { pt: "Portões de qualidade", en: "Quality gates" }, what: { pt: "Lint, tipagem e testes unitários passam antes de qualquer merge request.", en: "Lint, type checks and unit tests pass before any merge request." }, tools: ["ESLint", "Jest", "CI/CD"] },
   { when: { pt: "Revisão e release", en: "Review and release" }, what: { pt: "Merge request em rascunho, revisão do time e uma branch de release que agrupa as entregas.", en: "Draft merge request, team review and a release branch that groups the deliveries." }, tools: ["Code review", "GitLab"] },
-  { when: { pt: "Publicação", en: "Release" }, what: { pt: "Build e envio para App Store e Google Play; acompanhamento pós-release no Firebase.", en: "Build and submission to the App Store and Google Play; post-release monitoring in Firebase." }, tools: ["App Store", "Google Play", "Firebase"] },
+  { when: { pt: "Publicação", en: "Release" }, what: { pt: "Build e envio para App Store e Google Play; acompanhamento pós-release no Firebase.", en: "Build and submission to the App Store and Google Play; post-release monitoring in Firebase." }, tools: ["App Store", "Google Play", "EAS", "Firebase"] },
   { when: { pt: "Com IA", en: "With AI" }, what: { pt: "Agentes de IA com regras versionadas para documentação, revisão e pesquisa. As decisões técnicas ficam comigo e são registradas.", en: "AI agents with versioned rules for documentation, review and research. Technical decisions stay with me and are recorded." }, tools: ["Claude", "Gemini", "NotebookLM"] },
 ];
 
 export const TOOLBOX = [
-  { group: { pt: "Interface", en: "Interface" }, items: ["React", "React Native", "Next.js", "TypeScript", "Tailwind", "Framer Motion", "Remotion"] },
-  { group: { pt: "Qualidade", en: "Quality" }, items: ["ESLint", "Jest", "Playwright", "CI/CD", "Code review", "Conventional Commits"] },
-  { group: { pt: "Produção", en: "Production" }, items: ["App Store", "Google Play", "Firebase", "Microsoft Clarity", "GitLab", "Git"] },
+  { group: { pt: "Interface", en: "Interface" }, items: ["React", "React Native", "Next.js", "TypeScript", "Tailwind", "Expo", "Figma", "Remotion"] },
+  { group: { pt: "Qualidade", en: "Quality" }, items: ["ESLint", "Jest", "Testing Library", "Detox", "Playwright", "CI/CD", "Code review", "Conventional Commits"] },
+  { group: { pt: "Produção", en: "Production" }, items: ["App Store", "Google Play", "EAS", "Firebase", "Microsoft Clarity", "GitLab", "Git"] },
   { group: { pt: "Integração & dados", en: "Integration & data" }, items: ["REST", "NestJS", "Prisma", "PostgreSQL", "SQL", "NoSQL"] },
-  { group: { pt: "Método & IA", en: "Method & AI" }, items: ["Discovery", "Gherkin/BDD", "ADR", "Claude", "Gemini", "NotebookLM"] },
+  { group: { pt: "Método & IA", en: "Method & AI" }, items: ["Discovery", "Gherkin/BDD", "ADR", "Claude", "MCP", "Gemini", "NotebookLM"] },
 ];
 
 export const EDUCATION = [
-  { title: { pt: "Formação superior", en: "Higher education" }, where: { pt: "Início planejado para 2027", en: "Planned to start in 2027" } },
+  { title: { pt: "Ciência da Computação, Unifor", en: "Computer Science, Unifor" }, where: { pt: "Cursei o início da graduação e planejo voltar à faculdade em 2027", en: "I took the first part of the degree and plan to return to university in 2027" } },
+  { title: { pt: "Full stack com IA, Digital College", en: "Full stack with AI, Digital College" }, where: { pt: "192 horas", en: "192 hours" } },
   { title: { pt: "Gestão de processos aplicada", en: "Applied process management" }, where: { pt: "Consultoria Gomes de Matos", en: "Gomes de Matos consultancy" } },
   { title: { pt: "Treinamento de modelos de IA (SFT)", en: "AI model training (SFT)" }, where: { pt: "Outlier AI · 2024–2025 · +120 tarefas", en: "Outlier AI · 2024–2025 · 120+ tasks" } },
   { title: { pt: "Inglês avançado", en: "Advanced English" }, where: { pt: "Diretrizes e documentação em inglês no dia a dia", en: "English guidelines and documentation every day" } },
@@ -395,7 +412,7 @@ export const EDUCATION = [
 export const GOALS = [
   { title: { pt: "Times internacionais", en: "International teams" }, text: { pt: "Atuar com times e produtos internacionais, trabalhando de Fortaleza, em inglês e com sobreposição de fuso com as Américas e a Europa.", en: "Work with international teams and products from Fortaleza, in English, with time-zone overlap with the Americas and Europe." } },
   { title: { pt: "Qualidade de interface", en: "Interface quality" }, text: { pt: "Testes automatizados no front-end, acessibilidade (WCAG) e estados de erro e carregamento consistentes.", en: "Front-end automated tests, accessibility (WCAG) and consistent error and loading states." } },
-  { title: { pt: "Formação superior", en: "Higher education" }, text: { pt: "Iniciar a graduação em 2027, somando a formação acadêmica à experiência prática.", en: "Start a degree in 2027, adding academic training to hands-on experience." } },
+  { title: { pt: "Formação superior", en: "Higher education" }, text: { pt: "Voltar à graduação em 2027 e somar a base acadêmica ao que já faço em produção.", en: "Return to university in 2027 and add the academic foundation to what I already do in production." } },
 ];
 
 // ---------- O que eu entrego (competências com evidência) ----------
@@ -439,6 +456,6 @@ export const BATCH: { id: string; type: L; refused: L | null }[] = [
 
 /** O que aparece no vídeo da trajetória, para quem prefere ler. */
 export const VIDEO_SCRIPT: Record<Lang, string[]> = {
-  pt: ["Caio César Ponte, desenvolvedor full-stack, especialista em front-end e mobile.", "O que eu entrego: apps em produção, APIs e integrações, entrega constante e discovery.", "Capítulo 01, 2022 a 2024: processos e documentação. Trainee de TI na Itarget Tecnologia.", "Do pedido à especificação: pedido, regra, processo, documento.", "Capítulo 02, 2024 até hoje: front-end, mobile e integrações.", "“Programa muito bem, sem precisar repetir a orientação.” Avaliação da liderança, 2026.", "Apps em produção: um app white-label no celular, com marca, carregamento e erro.", "Código do OFIX: sem a empresa definida, a consulta falha.", "Disponível para novas oportunidades. Contato: linkedin.com/in/caio-cesar-ponte."],
-  en: ["Caio César Ponte, full-stack developer, front-end and mobile specialist.", "What I deliver: apps in production, APIs and integrations, constant delivery and discovery.", "Chapter 01, 2022 to 2024: processes and documentation. IT trainee at Itarget Tecnologia.", "From request to specification: request, rule, process, document.", "Chapter 02, 2024 to today: front-end, mobile and integrations.", "“Codes very well, without needing guidance repeated.” Leadership review, 2026.", "Apps in production: a white-label app on a phone, with brand, loading and error states.", "OFIX code: without a company set, the query fails.", "Available for new opportunities. Contact: linkedin.com/in/caio-cesar-ponte."],
+  pt: ["Caio César Ponte, desenvolvedor full-stack, especialista em front-end e mobile.", "O que eu entrego: apps em produção, APIs e integrações, entrega constante e discovery.", "Capítulo 01, 2022 a 2024: processos e documentação. Trainee de TI na Itarget Tecnologia.", "Do pedido à especificação: pedido, regra, processo, documento.", "Capítulo 02, 2024 até hoje: front-end, mobile e integrações.", "21 apps de clientes com um código só, na App Store e no Google Play.", "Apps em produção: um app white-label no celular, com marca, carregamento e erro.", "Código do OFIX: sem a empresa definida, a consulta falha.", "Disponível para novas oportunidades. Contato: linkedin.com/in/caio-cesar-ponte."],
+  en: ["Caio César Ponte, full-stack developer, front-end and mobile specialist.", "What I deliver: apps in production, APIs and integrations, constant delivery and discovery.", "Chapter 01, 2022 to 2024: processes and documentation. IT trainee at Itarget Tecnologia.", "From request to specification: request, rule, process, document.", "Chapter 02, 2024 to today: front-end, mobile and integrations.", "21 client apps from one single codebase, on the App Store and Google Play.", "Apps in production: a white-label app on a phone, with brand, loading and error states.", "OFIX code: without a company set, the query fails.", "Available for new opportunities. Contact: linkedin.com/in/caio-cesar-ponte."],
 };

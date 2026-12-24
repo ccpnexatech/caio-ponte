@@ -29,7 +29,11 @@ export const baseMetadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export type Page = "/" | "/sobre" | { pathname: "/projetos/[slug]"; params: { slug: string } };
+export type Page = "/" | "/sobre" | { pathname: "/projetos/[slug]"; params: { slug: string } } | GuidePage;
+export type GuidePage = "/guia" | { pathname: "/guia/[trail]"; params: { trail: string } } | { pathname: "/guia/[trail]/[lesson]"; params: { trail: string; lesson: string } };
+
+/** O guia existe só em português. As outras páginas, nos dois idiomas. */
+export const localesOf = (href: Page): readonly Locale[] => (JSON.stringify(href).includes("/guia") ? ["pt-BR"] : routing.locales);
 
 const HOME = {
   "pt-BR": { title: TITLE, description: DESC },
@@ -46,7 +50,7 @@ export function pageMetadata(href: Page, locale: Locale, text: { title: string; 
   return {
     title: href === "/" ? { absolute: text.title } : text.title,
     description: text.description,
-    alternates: { canonical: at(locale), languages: Object.fromEntries(routing.locales.map((l) => [l, at(l)])) },
+    alternates: { canonical: at(locale), languages: Object.fromEntries(localesOf(href).map((l) => [l, at(l)])) },
     openGraph: { type: "website", siteName: "Caio César Ponte", locale: locale === "pt-BR" ? "pt_BR" : "en_US", url: at(locale), images: [{ url: image, width: 1200, height: 630, alt: text.title }], ...text },
     twitter: { card: "summary_large_image", images: [image], ...text },
   };

@@ -1,6 +1,6 @@
 // Linha do tempo única dos vídeos: as composições usam as durações daqui e
 // scripts/audio.py usa os mesmos quadros para sincronizar os efeitos sonoros.
-import { BACKSTAGE, CHAPTERS, DELIVER } from "../content/profile";
+import { BACKSTAGE, CHAPTERS, DELIVER, RESULTS } from "../content/profile";
 
 export const FPS = 30;
 export const TR = 15; // duração das transições (quadros)
@@ -52,6 +52,7 @@ function assemble(scenes: Scene[]): Timeline {
 
 export function documentaryTimeline(): Timeline {
   const [c1, c2] = CHAPTERS;
+  const [best] = RESULTS;
   const ofix = BACKSTAGE.find((b) => b.slug === "ofix") ?? BACKSTAGE[0];
   const codeLines = Math.min(ofix.code.src.split("\n").length, 15);
   return assemble([
@@ -60,7 +61,7 @@ export function documentaryTimeline(): Timeline {
     { id: "chapter1", dur: readFrames(`${c1.title.pt} ${c1.lede.pt}`, 85, 110), cues: [] },
     { id: "process", dur: 120, cues: pops(4, AT.processStep, 1) },
     { id: "chapter2", dur: readFrames(`${c2.title.pt} ${c2.lede.pt}`, 85, 110), cues: [] },
-    { id: "quote", dur: readFrames(c2.quote!.text.pt, 100, 140), cues: [] },
+    { id: "result", dur: readFrames(best.text.pt, 100, 140), cues: [] },
     { id: "device", dur: 180, cues: [{ at: AT.deviceRise, kind: "rise" }, ...pops(3, AT.callout, 2)] },
     { id: "code", dur: AT.codeStart + codeLines * AT.codeLine + 100, cues: codeTicks(ofix.code.src) },
     { id: "invite", dur: 150, cues: [...pops(5, AT.invitePoint), { at: AT.inviteCta, kind: "chime" }] },

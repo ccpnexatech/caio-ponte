@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, CalendarDays, Clock, FolderGit2, Flame, GitCommitHorizontal, Github, GitlabIcon } from "lucide-react";
 import { PROFILE, type Lang } from "@/content/profile";
 import { cn } from "@/lib/cn";
+import { useNear } from "@/lib/use-near";
 
 type IGit = { ok: boolean; source?: "live" | "snapshot"; updatedAt?: string; contributions?: number; activeDays?: number; last30?: number; perActiveDay?: number; bestStreak?: number; busiestMonth?: { month: string; count: number } | null; byMonth?: Record<string, number>; calendar?: Record<string, number> };
 type GH = { ok: boolean; publicRepos?: number; commits90d?: number; lastPush?: string; lastRepo?: string; languages?: [string, number][] };
@@ -54,6 +55,7 @@ function Heatmap({ calendar, lang, until }: { calendar: Record<string, number>; 
   const level = (v: number) => (v === 0 ? 0 : v < max * 0.15 ? 1 : v < max * 0.35 ? 2 : v < max * 0.6 ? 3 : 4);
   const shade = ["bg-line", "bg-action/30", "bg-action/55", "bg-action/80", "bg-action"];
   const loc = lang === "pt" ? "pt-BR" : "en-US";
+  const day = new Intl.DateTimeFormat(loc, { day: "2-digit", month: "short" });
   return (
     <figure>
       <figcaption className="mb-2 text-sm font-semibold">{t.heat}</figcaption>
@@ -62,7 +64,7 @@ function Heatmap({ calendar, lang, until }: { calendar: Record<string, number>; 
           {weeks.map((w, i) => (
             <div key={i} className="flex flex-col gap-[3px]">
               {w.map((c) => (
-                <span key={c.d} title={`${new Date(`${c.d}T12:00:00Z`).toLocaleDateString(loc, { day: "2-digit", month: "short" })}: ${c.v}`} className={cn("block h-[11px] w-[11px] rounded-[2px]", shade[level(c.v)])} />
+                <span key={c.d} title={`${day.format(new Date(`${c.d}T12:00:00Z`))}: ${c.v}`} className={cn("block h-[11px] w-[11px] rounded-[2px]", shade[level(c.v)])} />
               ))}
             </div>
           ))}
@@ -117,9 +119,12 @@ export function Metrics({ lang }: { lang: Lang }) {
   const [data, setData] = useState<Data | null>(null);
   const nf = new Intl.NumberFormat(lang === "pt" ? "pt-BR" : "en-US");
 
+  const { place, near } = useNear<HTMLElement>("600px");
+
   useEffect(() => {
+    if (!near) return;
     fetch("/api/metrics").then((r) => r.json()).then(setData).catch(() => setData({ igit: { ok: false }, github: { ok: false } }));
-  }, []);
+  }, [near]);
 
   const ig = data?.igit;
   const gh = data?.github;
@@ -129,7 +134,7 @@ export function Metrics({ lang }: { lang: Lang }) {
   const total = gh?.languages?.reduce((n, [, v]) => n + v, 0) ?? 1;
 
   return (
-    <section aria-labelledby="metricas-t">
+    <section ref={place} aria-labelledby="metricas-t">
       <div>
         <h2 id="metricas-t" className="text-2xl md:text-3xl">{t.title}</h2>
         <p className="mb-6 mt-3 text-muted">{t.sub}</p>

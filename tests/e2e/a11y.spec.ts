@@ -17,7 +17,7 @@ async function axe(page: Page) {
   return r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
 }
 
-const PAGES = [PT, "/pt-BR/sobre", ...BACKSTAGE.map(({ slug }) => `/pt-BR/projetos/${slug}`)];
+const PAGES = [PT, "/pt-BR/sobre", ...BACKSTAGE.map(({ slug }) => `/pt-BR/projetos/${slug}`), "/pt-BR/guia", "/pt-BR/guia/testes", "/pt-BR/guia/testes/detox-ou-maestro"];
 
 test.describe("acessibilidade (axe, WCAG 2.2 AA)", () => {
   for (const mode of ["normal", "high", "dark"] as const) {
@@ -169,6 +169,7 @@ test.describe("conteúdo", () => {
 
   test("player começa sem som e o botão ativa o som", async ({ page }) => {
     await page.goto("/pt-BR/sobre");
+    await page.getByRole("region", { name: /^Vídeo/ }).scrollIntoViewIfNeeded();
     const btn = page.getByRole("button", { name: "Ouvir com som" }).first();
     await btn.scrollIntoViewIfNeeded();
     await btn.click();

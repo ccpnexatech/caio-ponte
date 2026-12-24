@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Ai } from "@/components/home/ai";
+import { GuideTeaser } from "@/components/home/guide-teaser";
 import { Method } from "@/components/home/method";
 import { Opening } from "@/components/home/opening";
 import { Path } from "@/components/home/path";
+import { Results } from "@/components/home/results";
 import { Work } from "@/components/home/work";
 import { langOf } from "@/content/profile";
 import type { Locale } from "@/i18n/routing";
@@ -22,7 +25,10 @@ export default async function HomePage({ params }: Props) {
     <>
       <Opening lang={lang} />
       <Work lang={lang} />
+      <Results lang={lang} />
       <Method lang={lang} />
+      <Ai lang={lang} />
+      <GuideTeaser lang={lang} />
       <Path lang={lang} />
     </>
   );

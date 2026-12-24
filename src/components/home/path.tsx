@@ -1,11 +1,10 @@
-import { CHAPTERS, pick, type Lang } from "@/content/profile";
+import { CHAPTERS, EDUCATION, pick, type Lang } from "@/content/profile";
 import { Link } from "@/i18n/navigation";
 
 /** A trajetória em duas linhas. A versão completa fica em /sobre. */
 export function Path({ lang }: { lang: Lang }) {
   const pt = lang === "pt";
   const [trainee, developer] = CHAPTERS;
-  const quote = developer.quote!;
   return (
     <section aria-labelledby="trajetoria-t" className="wrap grid gap-10 py-16 lg:grid-cols-[1.618fr_1fr] lg:gap-16 lg:py-24">
       <div>
@@ -20,10 +19,12 @@ export function Path({ lang }: { lang: Lang }) {
         </ol>
         <p className="mt-8"><Link href="/sobre" className="link">{pt ? "Ver a trajetória completa" : "See the full path"}</Link></p>
       </div>
-      <figure className="panel self-start bg-accent-soft p-8">
-        <blockquote className="font-display text-2xl font-semibold tracking-tight">“{pick(quote.text, lang)}”</blockquote>
-        <figcaption className="mt-4 text-muted">{pick(quote.by, lang)}</figcaption>
-      </figure>
+      <div className="panel rise self-start p-8">
+        <h3 className="text-2xl">{pt ? "Formação" : "Education"}</h3>
+        <dl className="mt-4 space-y-4">
+          {EDUCATION.slice(0, 3).map(({ title, where }) => <div key={title.pt}><dt className="font-semibold">{pick(title, lang)}</dt><dd className="text-muted">{pick(where, lang)}</dd></div>)}
+        </dl>
+      </div>
     </section>
   );
 }
