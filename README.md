@@ -25,8 +25,12 @@ npm run audio          # refazer as trilhas, se mudar um texto ou código que ap
 | Sobre | `src/app/[locale]/sobre` |
 | Barra de acessibilidade (padrão gov.br) | `src/components/a11y` |
 | Vídeos | `src/remotion` |
+| Lições do guia | `content/guia/<trilha>/<ordem>-<endereço>.md` |
+| Trilhas e rótulos do guia | `src/content/guide.ts` |
 
 **Projeto novo:** acrescente em `BACKSTAGE`, com a regra em uma frase e telas reais em `public/casos`. A página, o sitemap e os testes de acessibilidade passam a incluí-lo.
+
+**Lição nova:** crie o arquivo `.md` com `title`, `description` e `uso` (`dia-a-dia`, `projeto`, `explorando` ou `conceito`). Use `guia:trilha/licao` para ligar a outra lição e `gh:repositorio/caminho` para o código. O sitemap, a busca e o `llms.txt` se atualizam sozinhos, e um link quebrado derruba o build. O guia existe só em português.
 
 **Regra do conteúdo:** nada inventado. O que é ilustração aparece com aviso.
 

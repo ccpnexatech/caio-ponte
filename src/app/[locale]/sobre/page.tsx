@@ -48,7 +48,7 @@ export default async function AboutPage({ params }: Props) {
           <h1 className="text-4xl md:text-5xl">{t.title}</h1>
           <p className="mt-6 max-w-text text-xl text-muted">{pick(PROFILE.availability, lang)}</p>
         </div>
-        <Image src={PROFILE.photo} alt={t.portrait} width={1254} height={1254} priority sizes="(min-width: 768px) 400px, 90vw" className="aspect-square w-full rounded-panel object-cover" />
+        <Image src={PROFILE.photo} alt={t.portrait} width={1254} height={1254} priority quality={90} sizes="(min-width: 768px) 400px, 90vw" className="aspect-square w-full rounded-panel object-cover" />
       </header>
 
       <Block title={t.path}>

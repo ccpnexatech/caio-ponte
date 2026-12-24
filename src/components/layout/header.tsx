@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
 import { LocaleSwitcher } from "./locale-switcher";
 
 const T = {
-  pt: { menu: "Menu principal", open: "Abrir menu", close: "Fechar menu", work: "Projetos", about: "Sobre", contact: "Contato" },
-  en: { menu: "Main menu", open: "Open menu", close: "Close menu", work: "Projects", about: "About", contact: "Contact" },
+  pt: { menu: "Menu principal", open: "Abrir menu", close: "Fechar menu", work: "Projetos", guide: "Guia", about: "Sobre", contact: "Contato" },
+  en: { menu: "Main menu", open: "Open menu", close: "Close menu", work: "Projects", guide: "Guide (in Portuguese)", about: "About", contact: "Contact" },
 };
 
 export function Header({ lang }: { lang: Lang }) {
@@ -35,6 +35,7 @@ export function Header({ lang }: { lang: Lang }) {
   const links = (
     <>
       <li><Link href={{ pathname: "/", hash: "projetos" }} onClick={close} aria-current={path.startsWith("/projetos") ? "true" : undefined} className={item(path.startsWith("/projetos"))}>{t.work}</Link></li>
+      <li><Link href="/guia" locale="pt-BR" hrefLang="pt-BR" onClick={close} aria-current={path.startsWith("/guia") ? "true" : undefined} className={item(path.startsWith("/guia"))}>{t.guide}</Link></li>
       <li><Link href="/sobre" onClick={close} aria-current={path === "/sobre" ? "page" : undefined} className={item(path === "/sobre")}>{t.about}</Link></li>
       <li><a href="#contato" onClick={close} className={item(false)}>{t.contact}</a></li>
     </>
