@@ -1,14 +1,10 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="flex flex-col items-center gap-5 px-6 text-center">
-        <span className="display text-8xl text-line" aria-hidden>404</span>
-        <h1 className="text-2xl font-semibold"><span lang="pt-BR">Página não encontrada</span> · <span lang="en">Page not found</span></h1>
-        <Link href="/pt-BR" className="btn-primary"><ArrowLeft size={16} aria-hidden /><span lang="pt-BR">Voltar ao início</span> / <span lang="en">Back home</span></Link>
-      </div>
+    <div className="wrap py-24">
+      <h1 className="text-3xl md:text-4xl"><span lang="pt-BR">Esta página não existe</span><span className="block text-xl text-muted" lang="en">This page doesn&apos;t exist</span></h1>
+      <Link href="/" className="btn-primary mt-8"><span lang="pt-BR">Voltar ao início</span></Link>
     </div>
   );
 }

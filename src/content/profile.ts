@@ -8,14 +8,14 @@ export const langOf = (locale: string): Lang => (locale === "en" ? "en" : "pt");
 export const PROFILE = {
   name: "Caio César Ponte",
   short: "Caio Ponte",
-  role: { pt: "Desenvolvedor Front-End & Mobile", en: "Front-End & Mobile Developer" },
+  role: { pt: "Desenvolvedor full-stack, especialista em front-end e mobile", en: "Full-stack developer, front-end and mobile specialist" },
   location: "Fortaleza · Ceará · Brasil",
   linkedin: "https://www.linkedin.com/in/caio-cesar-ponte/",
   github: "https://github.com/ccpnexatech",
   photo: "/caio.jpg",
   availability: {
-    pt: "Aberto a vagas de Front-End, Mobile ou React Native — com foco em times internacionais, trabalhando de Fortaleza.",
-    en: "Open to Front-End, Mobile or React Native roles — focused on international teams, working from Fortaleza, Brazil.",
+    pt: "Aberto a vagas full-stack, front-end ou mobile, com foco em times internacionais, trabalhando de Fortaleza.",
+    en: "Open to full-stack, front-end or mobile roles, focused on international teams, working from Fortaleza, Brazil.",
   },
   global: {
     pt: "Base em Fortaleza, Ceará, Brasil · remoto para times internacionais · inglês avançado · UTC−3",
@@ -35,7 +35,7 @@ export type Chapter = {
 export const CHAPTERS: Chapter[] = [
   {
     n: "01",
-    years: { pt: "2022 — 2024", en: "2022 — 2024" },
+    years: { pt: "2022 a 2024", en: "2022 to 2024" },
     title: { pt: "Processos e documentação", en: "Processes and documentation" },
     lede: { pt: "Trainee de TI · Itarget Tecnologia", en: "IT Trainee · Itarget Tecnologia" },
     body: [
@@ -51,17 +51,17 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     n: "02",
-    years: { pt: "2024 — atual", en: "2024 — present" },
+    years: { pt: "2024 até hoje", en: "2024 to today" },
     title: { pt: "Front-end, mobile e integrações", en: "Front-end, mobile and integrations" },
     lede: { pt: "Desenvolvedor Front-End & Mobile · Itarget Tecnologia", en: "Front-End & Mobile Developer · Itarget Tecnologia" },
     body: [
       {
-        pt: "Conduzo o discovery com as áreas de negócio e traduzo cada demanda em especificação técnica — endpoints, integrações e critérios de aceite —, usada como contrato entre produto e desenvolvimento.",
-        en: "I run discovery with business teams and turn each request into a technical spec — endpoints, integrations and acceptance criteria — used as the contract between product and engineering.",
+        pt: "Conduzo o discovery com as áreas de negócio e traduzo cada demanda em especificação técnica (endpoints, integrações e critérios de aceite), usada como contrato entre produto e desenvolvimento.",
+        en: "I run discovery with business teams and turn each request into a technical spec (endpoints, integrations and acceptance criteria), used as the contract between product and engineering.",
       },
       {
         pt: "Estruturei a capacitação técnica interna, com materiais, mentoria e padrões documentados, e a cultura de code review do time.",
-        en: "I set up internal technical training — materials, mentoring and documented standards — and the team's code-review practice.",
+        en: "I set up internal technical training (materials, mentoring and documented standards) and the team's code-review practice.",
       },
     ],
     quote: {
@@ -71,7 +71,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     n: "03",
-    years: { pt: "2024 — atual", en: "2024 — present" },
+    years: { pt: "2024 até hoje", en: "2024 to today" },
     title: { pt: "Apps em produção", en: "Apps in production" },
     lede: { pt: "React Native · App Store e Google Play", en: "React Native · App Store and Google Play" },
     body: [
@@ -87,7 +87,7 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     n: "04",
-    years: { pt: "2025 — atual", en: "2025 — present" },
+    years: { pt: "2025 até hoje", en: "2025 to today" },
     title: { pt: "Projetos independentes", en: "Independent projects" },
     lede: { pt: "SaaS, APIs e ferramentas open source", en: "SaaS, APIs and open-source tools" },
     body: [
@@ -102,9 +102,13 @@ export const CHAPTERS: Chapter[] = [
 // ---------- Estudos de caso ----------
 // code.real = true: trecho copiado do repositório público (link no site).
 // code.real = false: trecho ilustrativo do padrão — o código da empresa é privado.
+export type Shot = { src: string; width: number; height: number; alt: L };
 export type Backstage = {
   slug: string;
   name: string;
+  /** A regra que deu origem ao projeto, em uma frase. Abre o cartão e a página dele. */
+  rule: L;
+  shots: Shot[];
   kind: L;
   device: "phone" | "browser";
   color: string;
@@ -123,9 +127,15 @@ export const BACKSTAGE: Backstage[] = [
   {
     slug: "acessa-evento",
     name: "Acessa Evento",
-    kind: { pt: "Projeto independente · 80 commits · código aberto (MIT)", en: "Independent project · 80 commits · open source (MIT)" },
+    rule: { pt: "A entrada não pode depender da internet do pavilhão.", en: "Entry can't depend on the venue's internet." },
+    shots: [
+      { src: "/casos/acessa-evento/pode-entrar.webp", width: 560, height: 1244, alt: { pt: "Leitor da equipe depois de ler um ingresso: Pode entrar, e o aviso de que a pessoa precisa de intérprete de Libras", en: "Staff scanner after reading a ticket: cleared to enter, with a notice that the person needs a sign language interpreter" } },
+      { src: "/casos/acessa-evento/ingresso.webp", width: 560, height: 1244, alt: { pt: "Ingresso com QR code no celular do participante", en: "Ticket with a QR code on the attendee phone" } },
+      { src: "/casos/acessa-evento/agenda.webp", width: 560, height: 1244, alt: { pt: "Agenda do evento com os recursos de acessibilidade de cada sessão", en: "Event schedule with the accessibility resources of each session" } },
+    ],
+    kind: { pt: "Projeto independente · código aberto (MIT)", en: "Independent project · open source (MIT)" },
     device: "phone",
-    color: "#0A5C69",
+    color: "#6B61C2",
     url: "https://github.com/ccpnexatech/acessa-evento",
     ask: {
       pt: "Em eventos, a entrada depende de lista impressa e da internet do pavilhão, e a pessoa com deficiência precisa explicar o que precisa em cada etapa. O Brasil tem 14,4 milhões de pessoas com deficiência (IBGE, Censo 2022).",
@@ -172,9 +182,11 @@ export function avaliarLeitura(texto: string, pacote: Pacote, verificador: Verif
   {
     slug: "apps",
     name: "Apps white-label",
+    rule: { pt: "Um código só, um aplicativo para cada cliente.", en: "One codebase, one app for each client." },
+    shots: [],
     kind: { pt: "Itarget Tecnologia · código privado", en: "Itarget Tecnologia · private code" },
     device: "phone",
-    color: "#A8410A",
+    color: "#6B61C2",
     ask: {
       pt: "Cada entidade ou evento cliente recebe o próprio app nas lojas, e o app precisa continuar funcionando enquanto a API por trás dele é substituída.",
       en: "Each client organization or event gets its own app in the stores, and the app must keep working while the API behind it is replaced.",
@@ -220,9 +232,16 @@ export async function request<T>(path: string, init?: RequestInit): Promise<{ da
   {
     slug: "ofix",
     name: "OFIX",
-    kind: { pt: "Projeto independente · 143 commits · demo pública", en: "Independent project · 143 commits · public demo" },
+    rule: { pt: "O cliente aprova o orçamento pelo celular, sem criar conta.", en: "Customers approve the quote on their phone, without an account." },
+    shots: [
+      { src: "/casos/ofix/orcamento-celular.webp", width: 780, height: 1328, alt: { pt: "Orçamento aberto no celular do cliente, com os botões Recusar e Aprovar", en: "Quote open on the customer phone, with the Decline and Approve buttons" } },
+      { src: "/casos/ofix/painel.webp", width: 1280, height: 860, alt: { pt: "Painel do OFIX, que começa pelos aparelhos que passaram do prazo", en: "OFIX dashboard, starting with the devices that are past their deadline" } },
+      { src: "/casos/ofix/ordem.webp", width: 1280, height: 860, alt: { pt: "Uma ordem de serviço em diagnóstico, com o próximo passo em destaque", en: "A service order under diagnosis, with the next step highlighted" } },
+      { src: "/casos/ofix/link.webp", width: 1280, height: 860, alt: { pt: "Ordem esperando a resposta do cliente, com o link do orçamento", en: "Order waiting for the customer, with the quote link" } },
+    ],
+    kind: { pt: "Projeto independente · demo pública", en: "Independent project · public demo" },
     device: "browser",
-    color: "#1D4ED8",
+    color: "#6B61C2",
     url: "https://github.com/ccpnexatech/ofix",
     demo: "https://ofix-web.vercel.app",
     ask: {
@@ -235,44 +254,47 @@ export async function request<T>(path: string, init?: RequestInit): Promise<{ da
       { pt: "Garantia de 90 dias contada a partir da entrega.", en: "90-day warranty counted from delivery." },
     ],
     decision: {
-      pt: "O tenant vem do usuário autenticado e fica no contexto da requisição (AsyncLocalStorage). Uma extensão do Prisma aplica o escopo em toda consulta; sem tenant, a consulta falha com TenantIsolationError.",
-      en: "The tenant comes from the authenticated user and lives in the request context (AsyncLocalStorage). A Prisma extension scopes every query; without a tenant, the query fails with TenantIsolationError.",
+      pt: "O tenant vem do usuário autenticado e fica no contexto da requisição (AsyncLocalStorage). Uma extensão do Prisma aplica o escopo em toda consulta; sem tenant, a consulta falha com CompanyIsolationError.",
+      en: "The tenant comes from the authenticated user and lives in the request context (AsyncLocalStorage). A Prisma extension scopes every query; without a tenant, the query fails with CompanyIsolationError.",
     },
     code: {
-      file: "apps/api/src/common/interceptors/tenant-context.interceptor.ts",
+      file: "apps/api/src/shared/infrastructure/database/company-scope.ts",
       lang: "ts",
       real: true,
-      focus: 9,
+      focus: 3,
       note: { pt: "Trecho real do repositório público.", en: "Real excerpt from the public repository." },
-      src: `@Injectable()
-export class TenantContextInterceptor implements NestInterceptor {
-  intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
-    const user = context.switchToHttp().getRequest<AuthenticatedRequest>().user;
-    if (!user) {
-      return next.handle();
-    }
-    return new Observable((subscriber) => {
-      runWithTenant(user.tenantId, () => {
-        next.handle().subscribe(subscriber);
-      });
-    });
+      src: `$allOperations({ model, operation, args, query }) {
+  if (!SCOPED.has(model)) return query(args)
+  const tenantId = currentCompany()
+  if (tenantId === undefined) throw new CompanyIsolationError(model, operation)
+  const scoped = args as Args
+  if (CREATES.has(operation)) {
+    scoped.data = Array.isArray(scoped.data)
+      ? scoped.data.map((row) => ({ ...row, tenantId }))
+      : { ...scoped.data, tenantId }
+  } else {
+    scoped.where = { ...scoped.where, tenantId }
   }
+  if (operation === 'upsert') scoped.create = { ...scoped.create, tenantId }
+  return query(scoped as typeof args)
 }`,
     },
     callouts: [
-      { pt: "Filial ativa no topo: o escopo fica visível", en: "Active branch on top: scope stays visible" },
-      { pt: "Aprovação do orçamento sem login", en: "Login-free quote approval" },
-      { pt: "Tour guiado no primeiro acesso", en: "Guided tour on first access" },
+      { pt: "O painel começa pelo que está atrasado", en: "The dashboard starts with what is late" },
+      { pt: "A ordem mostra só o próximo passo", en: "The order shows only the next step" },
+      { pt: "O orçamento vai por link, sem login", en: "The quote goes by link, no login" },
     ],
-    outcome: { pt: "Aplicação publicada com demo pública, CI com typecheck, lint e testes antes de cada merge, e decisões registradas em ADR.", en: "Live app with public demo, CI running typecheck, lint and tests before every merge, and decisions recorded as ADRs." },
+    outcome: { pt: "Aplicação no ar com demo pública, 569 testes de regra, API e tela, 39 de ponta a ponta no computador e no celular, e decisões registradas em ADR.", en: "Live app with a public demo, 569 rule, API and screen tests, 39 end-to-end tests on desktop and phone, and decisions recorded as ADRs." },
     stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "TypeScript"],
   },
   {
     slug: "fidc",
     name: "FIDC · Onboarding de cedentes",
-    kind: { pt: "Projeto independente · 61 commits · em andamento", en: "Independent project · 61 commits · in progress" },
+    rule: { pt: "Um título com problema não derruba o lote inteiro.", en: "One bad title doesn't sink the whole batch." },
+    shots: [],
+    kind: { pt: "Projeto independente · em andamento", en: "Independent project · in progress" },
     device: "browser",
-    color: "#0F766E",
+    color: "#6B61C2",
     url: "https://github.com/ccpnexatech/fidc-onboarding-cedente",
     ask: {
       pt: "Fundos de recebíveis conferem títulos à mão, a partir de planilhas enviadas por e-mail. O título recusado volta sem padrão e a conciliação com o custodiante acontece dias depois.",
@@ -334,8 +356,8 @@ export const COMPANY_WORK: CompanyWork[] = [
 export type Project = { name: string; desc: L; stack: string; url?: string; status: L };
 export const ALL_PROJECTS: Project[] = [
   { name: "Acessa Evento", desc: { pt: "App de eventos acessível: ingresso e check-in por QR sem internet, acessibilidade verificada em código", en: "Accessible events app: offline QR ticket and check-in, accessibility verified in code" }, stack: "Expo · Node.js · PostgreSQL", url: "https://github.com/ccpnexatech/acessa-evento", status: { pt: "Código aberto · MIT", en: "Open source · MIT" } },
-  { name: "OFIX", desc: { pt: "SaaS multi-tenant de ordens de serviço, com demo pública", en: "Multi-tenant service-order SaaS with public demo" }, stack: "Next.js · NestJS · Prisma · PostgreSQL", url: "https://github.com/ccpnexatech/ofix", status: { pt: "Publicado · 143 commits", en: "Live · 143 commits" } },
-  { name: "FIDC · Onboarding de cedentes", desc: { pt: "Do discovery à API homologada, com regras ligadas à CVM 175", en: "From discovery to an approved API, with rules tied to CVM 175" }, stack: "NestJS · OpenAPI · SQL · Newman", url: "https://github.com/ccpnexatech/fidc-onboarding-cedente", status: { pt: "Em andamento · 61 commits", en: "In progress · 61 commits" } },
+  { name: "OFIX", desc: { pt: "SaaS multi-tenant de ordens de serviço, com demo pública", en: "Multi-tenant service-order SaaS with public demo" }, stack: "Next.js · NestJS · Prisma · PostgreSQL", url: "https://github.com/ccpnexatech/ofix", status: { pt: "Publicado", en: "Live" } },
+  { name: "FIDC · Onboarding de cedentes", desc: { pt: "Do discovery à API homologada, com regras ligadas à CVM 175", en: "From discovery to an approved API, with rules tied to CVM 175" }, stack: "NestJS · OpenAPI · SQL · Newman", url: "https://github.com/ccpnexatech/fidc-onboarding-cedente", status: { pt: "Em andamento", en: "In progress" } },
   { name: "TransparênciaBR", desc: { pt: "API de inteligência empresarial com dados públicos", en: "Business-intelligence API on public data" }, stack: "Java 21 · Spring Boot · Redis", status: { pt: "Beta privado", en: "Private beta" } },
   { name: "Guia de Ativação", desc: { pt: "Ficha PDF → YAML → guia passo a passo para ativação de apps", en: "PDF form → YAML → step-by-step app activation guide" }, stack: "Python · YAML · LaTeX", status: { pt: "Uso interno", en: "Internal use" } },
   { name: "Este portfólio", desc: { pt: "Next.js + Remotion, com testes de acessibilidade no CI", en: "Next.js + Remotion, with accessibility tests in CI" }, stack: "Next.js · Remotion · Playwright", url: "https://github.com/ccpnexatech/ccp-nexatech-site", status: { pt: "Publicado", en: "Live" } },
@@ -379,31 +401,44 @@ export const GOALS = [
 // ---------- O que eu entrego (competências com evidência) ----------
 export const DELIVER = [
   {
-    icon: "smartphone",
     h: { pt: "Apps e interfaces prontos para produção", en: "Production-ready apps and interfaces" },
     p: { pt: "React Native e React com TypeScript, fiéis ao design, publicados na App Store e no Google Play.", en: "React Native and React with TypeScript, true to design, released on the App Store and Google Play." },
     proof: { pt: "Apps white-label em produção", en: "White-label apps in production" },
-    href: "#bastidores",
   },
   {
-    icon: "plug",
-    h: { pt: "Integrações resilientes", en: "Resilient integrations" },
+    h: { pt: "APIs e integrações", en: "APIs and integrations" },
     p: { pt: "APIs REST, financeiras e de IA, com tratamento de erros e contingência, incluindo migração de API legada.", en: "REST, financial and AI APIs with error handling and fallback, including legacy API migration." },
-    proof: { pt: "Migração da API legada", en: "Legacy API migration" },
-    href: "#bastidores",
+    proof: { pt: "NestJS e PostgreSQL nos projetos próprios", en: "NestJS and PostgreSQL in my own projects" },
   },
   {
-    icon: "git-pull-request",
     h: { pt: "Entrega constante e revisada", en: "Constant, reviewed delivery" },
     p: { pt: "Mais de mil contribuições no último ano no GitLab da empresa: branches por tarefa, merge requests e revisão de código.", en: "Over a thousand contributions last year on the company GitLab: per-task branches, merge requests and code review." },
-    proof: { pt: "Ver métricas de atividade", en: "See activity metrics" },
-    href: "#metricas",
+    proof: { pt: "Mais de mil contribuições em um ano", en: "Over a thousand contributions in a year" },
   },
   {
-    icon: "messages-square",
     h: { pt: "Discovery e especificação", en: "Discovery and specification" },
     p: { pt: "Levantamento com as áreas de negócio, regras documentadas, critérios de aceite e capacitação do time.", en: "Stakeholder discovery, documented rules, acceptance criteria and team training." },
     proof: { pt: "Estudo de caso FIDC", en: "FIDC case study" },
-    href: "#bastidores",
   },
 ] as const;
+
+/** O caminho de um pedido, do jeito que o visitante precisa: quatro passos. A rotina completa fica em DAILY. */
+export const METHOD: { title: L; text: L }[] = [
+  { title: { pt: "Entendo a regra", en: "Understand the rule" }, text: { pt: "Converso com a área de negócio e escrevo a regra e os critérios de aceite antes de abrir o editor.", en: "I talk to the business team and write down the rule and the acceptance criteria before opening the editor." } },
+  { title: { pt: "Construo da tela à API", en: "Build from screen to API" }, text: { pt: "React e React Native fiéis ao design, com erro e carregamento resolvidos, e a API que eles precisam.", en: "React and React Native true to the design, with errors and loading solved, and the API they need." } },
+  { title: { pt: "Reviso com o time", en: "Review with the team" }, text: { pt: "Lint, tipos e testes passam antes do merge request, e o time revisa o código.", en: "Lint, types and tests pass before the merge request, and the team reviews the code." } },
+  { title: { pt: "Publico e acompanho", en: "Release and follow" }, text: { pt: "Envio para a App Store e o Google Play e acompanho erros no Firebase e no Clarity.", en: "I ship to the App Store and Google Play and follow errors in Firebase and Clarity." } },
+];
+
+/** Caso de homologação do repositório do FIDC (HU-09): três títulos, um aceito e dois recusados com motivo. */
+export const BATCH: { id: string; type: L; refused: L | null }[] = [
+  { id: "DM-HOMOLOG-0025", type: { pt: "Duplicata", en: "Trade bill" }, refused: null },
+  { id: "DM-HOMOLOG-0026", type: { pt: "Cheque", en: "Check" }, refused: { pt: "O fundo não aceita cheque", en: "The fund doesn't take checks" } },
+  { id: "DM-HOMOLOG-0027", type: { pt: "Duplicata", en: "Trade bill" }, refused: { pt: "Venceu em 10/10/2026", en: "Expired on Oct 10, 2026" } },
+];
+
+/** O que aparece no vídeo da trajetória, para quem prefere ler. */
+export const VIDEO_SCRIPT: Record<Lang, string[]> = {
+  pt: ["Caio César Ponte, desenvolvedor full-stack, especialista em front-end e mobile.", "O que eu entrego: apps em produção, APIs e integrações, entrega constante e discovery.", "Capítulo 01, 2022 a 2024: processos e documentação. Trainee de TI na Itarget Tecnologia.", "Do pedido à especificação: pedido, regra, processo, documento.", "Capítulo 02, 2024 até hoje: front-end, mobile e integrações.", "“Programa muito bem, sem precisar repetir a orientação.” Avaliação da liderança, 2026.", "Apps em produção: um app white-label no celular, com marca, carregamento e erro.", "Código do OFIX: sem a empresa definida, a consulta falha.", "Disponível para novas oportunidades. Contato: linkedin.com/in/caio-cesar-ponte."],
+  en: ["Caio César Ponte, full-stack developer, front-end and mobile specialist.", "What I deliver: apps in production, APIs and integrations, constant delivery and discovery.", "Chapter 01, 2022 to 2024: processes and documentation. IT trainee at Itarget Tecnologia.", "From request to specification: request, rule, process, document.", "Chapter 02, 2024 to today: front-end, mobile and integrations.", "“Codes very well, without needing guidance repeated.” Leadership review, 2026.", "Apps in production: a white-label app on a phone, with brand, loading and error states.", "OFIX code: without a company set, the query fails.", "Available for new opportunities. Contact: linkedin.com/in/caio-cesar-ponte."],
+};

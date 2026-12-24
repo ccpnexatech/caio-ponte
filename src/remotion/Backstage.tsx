@@ -27,7 +27,7 @@ export const Backstage: React.FC<BackstageProps> = ({ slug, lang }) => {
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={linearTiming({ durationInFrames: TR })} />
         <TransitionSeries.Sequence durationInFrames={device.dur}>
-          <DeviceStage lang={lang} kind={b.device} slug={b.slug} brand={b.color} title={b.name} callouts={b.callouts.map((c) => pick(c, lang))} url={(b.demo ?? b.url)?.replace("https://", "") ?? "app.local"} />
+          <DeviceStage lang={lang} kind={b.device} slug={b.slug} brand={b.color} title={b.name.split(" · ")[0]} callouts={b.callouts.map((c) => pick(c, lang))} url={b.demo?.replace("https://", "") ?? "localhost:3000/remessas"} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR })} />
         <TransitionSeries.Sequence durationInFrames={code.dur}>

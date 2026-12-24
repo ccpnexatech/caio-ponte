@@ -1,28 +1,15 @@
 import type { MetadataRoute } from "next";
+import { BACKSTAGE } from "@/content/profile";
+import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import type { Page } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ccpnexatech.com.br";
-
-const PAGES = [{ path: "", priority: 1.0, changeFrequency: "monthly" as const }];
+const PAGES: Page[] = ["/", "/sobre", ...BACKSTAGE.map(({ slug }) => ({ pathname: "/projetos/[slug]" as const, params: { slug } }))];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = [];
-
-  for (const locale of routing.locales) {
-    for (const page of PAGES) {
-      entries.push({
-        url: `${SITE_URL}/${locale}${page.path}`,
-        lastModified: new Date(),
-        changeFrequency: page.changeFrequency,
-        priority: page.priority,
-        alternates: {
-          languages: Object.fromEntries(
-            routing.locales.map((l) => [l, `${SITE_URL}/${l}${page.path}`])
-          ),
-        },
-      });
-    }
-  }
-
-  return entries;
+  return PAGES.flatMap((href) => {
+    const languages = Object.fromEntries(routing.locales.map((locale) => [locale, `${SITE_URL}${getPathname({ href, locale })}`]));
+    return Object.values(languages).map((url) => ({ url, changeFrequency: "monthly" as const, priority: href === "/" ? 1 : 0.8, alternates: { languages } }));
+  });
 }

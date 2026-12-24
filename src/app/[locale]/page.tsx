@@ -1,30 +1,29 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { Opening } from "@/components/story/opening";
-import { DeliverSection } from "@/components/story/deliver";
-import { Metrics } from "@/components/story/metrics";
-import { Chapters } from "@/components/story/chapters";
-import { BackstageSection } from "@/components/story/backstage";
-import { Daily } from "@/components/story/daily";
-import { Projects } from "@/components/story/projects";
-import { NextChapter } from "@/components/story/next";
-import { Contact } from "@/components/story/contact";
-import { CompanyWork } from "@/components/story/company";
+import { Method } from "@/components/home/method";
+import { Opening } from "@/components/home/opening";
+import { Path } from "@/components/home/path";
+import { Work } from "@/components/home/work";
+import { langOf } from "@/content/profile";
+import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/metadata";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: Locale }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return pageMetadata("/", (await params).locale);
+}
+
+export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const lang = langOf(locale);
   return (
     <>
-      <Opening />
-      <DeliverSection />
-      <BackstageSection />
-      <Chapters />
-      <Metrics />
-      <Daily />
-      <CompanyWork />
-      <Projects />
-      <NextChapter />
-      <Contact />
+      <Opening lang={lang} />
+      <Work lang={lang} />
+      <Method lang={lang} />
+      <Path lang={lang} />
     </>
   );
 }

@@ -44,10 +44,10 @@ function Switch({ on, onChange, label, hint, icon: Icon }: { on: boolean; onChan
       <Icon size={18} aria-hidden className="shrink-0 text-muted" />
       <span className="flex-1">
         <span className="block text-sm font-semibold">{label}</span>
-        {hint && <span id={id} className="block text-xs text-muted">{hint}</span>}
+        {hint && <span id={id} className="block text-sm text-muted">{hint}</span>}
       </span>
-      <span aria-hidden className={cn("relative h-6 w-11 shrink-0 rounded-full border-2 transition-colors", on ? "border-accent bg-accent" : "border-muted bg-transparent")}>
-        <span className={cn("absolute top-0.5 h-4 w-4 rounded-full transition-all", on ? "left-[22px] bg-accent-ink" : "left-0.5 bg-muted")} />
+      <span aria-hidden className={cn("relative h-6 w-11 shrink-0 rounded-full border-2 transition-colors", on ? "border-action bg-action" : "border-muted bg-transparent")}>
+        <span className={cn("absolute top-0.5 h-4 w-4 rounded-full transition-all", on ? "left-[22px] bg-on-action" : "left-0.5 bg-muted")} />
       </span>
     </button>
   );
@@ -114,7 +114,7 @@ function ReadingGuide() {
     return () => window.removeEventListener("pointermove", on);
   }, []);
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 z-[70]" style={{ top: y - 22, height: 44, boxShadow: "0 0 0 100vmax rgba(0,0,0,0.35)", borderTop: "2px solid rgb(var(--accent))", borderBottom: "2px solid rgb(var(--accent))" }} />
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 z-[70]" style={{ top: y - 22, height: 44, boxShadow: "0 0 0 100vmax rgba(0,0,0,0.35)", borderTop: "2px solid rgb(var(--action))", borderBottom: "2px solid rgb(var(--action))" }} />
   );
 }
 
@@ -149,16 +149,16 @@ export function A11yBar() {
   }, [open]);
 
   const font = (d: 1 | -1) => set({ font: Math.max(0, Math.min(4, prefs.font + d)) as Prefs["font"] });
-  const pill = (active: boolean) => cn("inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors", active ? "bg-accent text-accent-ink" : "text-paper hover:bg-paper/15");
+  const pill = (active: boolean) => cn("inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors", active ? "bg-action text-on-action" : "hover:bg-line");
 
   return (
     <>
-      <div role="region" aria-label={t.region} className="relative z-[60] border-b border-black bg-[#17140F] text-[#F7F3EC] [:root[data-contrast=high]_&]:border-white [:root[data-contrast=high]_&]:bg-black" style={{ ["--paper" as string]: "247 243 236" }}>
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
+      <div role="region" aria-label={t.region} className="relative z-[60] bg-soft text-ink">
+        <div className="wrap flex items-center justify-end gap-x-4 py-1.5 md:justify-between">
           <nav aria-label={t.shortcuts}>
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {t.skip.map(([href, label, key]) => (
-                <li key={href}><a href={href} accessKey={key} className="inline-flex h-9 items-center gap-1.5 rounded px-1 text-paper hover:underline">{label}<kbd className="rounded bg-paper/15 px-1.5 font-mono text-xs">{key}</kbd></a></li>
+                <li key={href}><a href={href} accessKey={key} className="inline-flex h-11 items-center gap-1.5 rounded px-1 hover:underline max-md:sr-only max-md:focus:not-sr-only max-md:focus:absolute max-md:focus:left-3 max-md:focus:top-1 max-md:focus:z-10 max-md:focus:bg-page max-md:focus:px-3">{label}<kbd className="rounded bg-page px-1.5 font-mono text-xs">{key}</kbd></a></li>
               ))}
             </ul>
           </nav>
@@ -166,7 +166,7 @@ export function A11yBar() {
             <button type="button" aria-pressed={prefs.contrast === "high"} onClick={() => set({ contrast: prefs.contrast === "high" ? "normal" : "high" })} className={pill(prefs.contrast === "high")}>
               <Contrast size={16} aria-hidden /><span className="hidden sm:inline">{t.quickContrast}</span><span className="sr-only sm:hidden">{t.quickContrast}</span>
             </button>
-            <div role="group" aria-label={t.size} className="flex items-center rounded-lg border border-paper/25">
+            <div role="group" aria-label={t.size} className="flex items-center rounded-lg bg-page">
               <button type="button" onClick={() => font(-1)} disabled={prefs.font === 0} aria-label={t.smaller} className={cn(pill(false), "disabled:opacity-40")}>A<Minus size={12} aria-hidden /></button>
               <output aria-live="polite" className="min-w-[3.2rem] text-center font-mono text-xs">{FONT_SCALE[prefs.font]}%</output>
               <button type="button" onClick={() => font(1)} disabled={prefs.font === 4} aria-label={t.bigger} className={cn(pill(false), "disabled:opacity-40")}>A<Plus size={12} aria-hidden /></button>
@@ -180,32 +180,32 @@ export function A11yBar() {
 
       {open && (
         <div id="a11y-panel" ref={panelRef} role="dialog" aria-modal="false" aria-labelledby="a11y-panel-title"
-          className="fixed right-3 top-14 z-[65] max-h-[calc(100vh-5rem)] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-line bg-surface p-4 text-ink shadow-2xl">
+          className="fixed right-3 top-14 z-[65] max-h-[calc(100vh-5rem)] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto rounded-panel border border-line bg-surface p-4 text-ink shadow-[0_24px_64px_-24px_rgb(16_14_34/0.45)]">
           <div className="mb-2 flex items-center justify-between">
             <h2 id="a11y-panel-title" className="flex items-center gap-2 text-base font-semibold"><Accessibility size={18} aria-hidden />{t.panel}</h2>
-            <button type="button" onClick={() => { setOpen(false); openerRef.current?.focus(); }} aria-label={t.close} className="rounded-lg p-2 hover:bg-ink/5"><X size={18} aria-hidden /></button>
+            <button type="button" onClick={() => { setOpen(false); openerRef.current?.focus(); }} aria-label={t.close} className="rounded-lg p-3 hover:bg-ink/5"><X size={18} aria-hidden /></button>
           </div>
 
           <fieldset className="mt-2">
-            <legend className="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{t.visual}</legend>
+            <legend className="px-3 text-sm font-semibold text-muted">{t.visual}</legend>
             <div role="radiogroup" aria-label={t.contrastLabel} className="mx-3 mt-2 grid grid-cols-3 gap-1 rounded-xl border border-line p-1">
               {(["normal", "high", "dark"] as ContrastMode[]).map((m) => (
                 <button key={m} type="button" role="radio" aria-checked={prefs.contrast === m} onClick={() => set({ contrast: m })}
-                  className={cn("rounded-lg px-2 py-2 text-xs font-semibold", prefs.contrast === m ? "bg-ink text-paper" : "hover:bg-ink/5")}>{t.modes[m]}</button>
+                  className={cn("rounded-lg px-2 py-3 text-sm font-semibold", prefs.contrast === m ? "bg-action text-on-action" : "hover:bg-ink/5")}>{t.modes[m]}</button>
               ))}
             </div>
             <div className="mx-3 mt-3 flex items-center justify-between">
               <span className="text-sm font-semibold" id="size-l">{t.size}</span>
               <div role="group" aria-labelledby="size-l" className="flex items-center gap-1">
-                <button type="button" onClick={() => font(-1)} disabled={prefs.font === 0} aria-label={t.smaller} className="rounded-lg border border-line p-2 disabled:opacity-40"><Minus size={14} aria-hidden /></button>
+                <button type="button" onClick={() => font(-1)} disabled={prefs.font === 0} aria-label={t.smaller} className="rounded-lg border border-line p-3.5 disabled:opacity-40"><Minus size={14} aria-hidden /></button>
                 <span className="min-w-[3.5rem] text-center font-mono text-sm">{FONT_SCALE[prefs.font]}%</span>
-                <button type="button" onClick={() => font(1)} disabled={prefs.font === 4} aria-label={t.bigger} className="rounded-lg border border-line p-2 disabled:opacity-40"><Plus size={14} aria-hidden /></button>
+                <button type="button" onClick={() => font(1)} disabled={prefs.font === 4} aria-label={t.bigger} className="rounded-lg border border-line p-3.5 disabled:opacity-40"><Plus size={14} aria-hidden /></button>
               </div>
             </div>
           </fieldset>
 
           <fieldset className="mt-4">
-            <legend className="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{t.reading}</legend>
+            <legend className="px-3 text-sm font-semibold text-muted">{t.reading}</legend>
             <Switch icon={Type} label={t.legible} on={prefs.legible} onChange={(v) => set({ legible: v })} />
             <Switch icon={MoveHorizontal} label={t.spacing} on={prefs.spacing} onChange={(v) => set({ spacing: v })} />
             <Switch icon={Underline} label={t.underline} on={prefs.underline} onChange={(v) => set({ underline: v })} />
@@ -213,16 +213,16 @@ export function A11yBar() {
           </fieldset>
 
           <fieldset className="mt-4">
-            <legend className="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{t.motionGroup}</legend>
+            <legend className="px-3 text-sm font-semibold text-muted">{t.motionGroup}</legend>
             <Switch icon={Pause} label={t.motion} hint={t.motionHint} on={reducedMotion} onChange={(v) => set({ motion: v ? "reduced" : "auto" })} />
           </fieldset>
 
           <fieldset className="mt-4">
-            <legend className="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{t.listen}</legend>
+            <legend className="px-3 text-sm font-semibold text-muted">{t.listen}</legend>
             {supported && (
               <button type="button" onClick={speaking ? stop : speak} aria-pressed={speaking} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-ink/5">
                 <AudioLines size={18} aria-hidden className="text-muted" />
-                <span className="flex-1"><span className="block text-sm font-semibold">{speaking ? t.stop : t.speak}</span><span className="block text-xs text-muted">{t.speakHint}</span></span>
+                <span className="flex-1"><span className="block text-sm font-semibold">{speaking ? t.stop : t.speak}</span><span className="block text-sm text-muted">{t.speakHint}</span></span>
                 <BookOpenText size={16} aria-hidden className="text-muted" />
               </button>
             )}
@@ -230,8 +230,8 @@ export function A11yBar() {
           </fieldset>
 
           <div className="mt-4 flex items-center justify-between border-t border-line px-3 pt-3">
-            <span className="text-xs text-muted">{t.status}</span>
-            <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold hover:bg-ink/5"><RotateCcw size={14} aria-hidden />{t.reset}</button>
+            <span className="text-sm text-muted">{t.status}</span>
+            <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-3 text-sm font-semibold hover:bg-ink/5"><RotateCcw size={14} aria-hidden />{t.reset}</button>
           </div>
         </div>
       )}

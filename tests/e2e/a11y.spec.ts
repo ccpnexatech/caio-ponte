@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { BACKSTAGE } from "../../src/content/profile";
 
 const PT = "/pt-BR";
 const EN = "/en";
@@ -16,14 +17,18 @@ async function axe(page: Page) {
   return r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
 }
 
+const PAGES = [PT, "/pt-BR/sobre", ...BACKSTAGE.map(({ slug }) => `/pt-BR/projetos/${slug}`)];
+
 test.describe("acessibilidade (axe, WCAG 2.2 AA)", () => {
   for (const mode of ["normal", "high", "dark"] as const) {
-    test(`sem violações no modo ${mode}`, async ({ page }) => {
-      await page.addInitScript((m) => localStorage.setItem("caio-a11y", JSON.stringify({ contrast: m, motion: "reduced" })), mode);
-      await page.goto(PT);
-      await scrollThrough(page);
-      expect(await axe(page)).toEqual([]);
-    });
+    for (const path of PAGES) {
+      test(`${path} sem violações no modo ${mode}`, async ({ page }) => {
+        await page.addInitScript((m) => localStorage.setItem("caio-a11y", JSON.stringify({ contrast: m, motion: "reduced" })), mode);
+        await page.goto(path);
+        await scrollThrough(page);
+        expect(await axe(page)).toEqual([]);
+      });
+    }
   }
 
   test("sem violações em inglês", async ({ page }) => {
@@ -41,11 +46,12 @@ test.describe("acessibilidade (axe, WCAG 2.2 AA)", () => {
 });
 
 test.describe("teclado", () => {
-  test("primeiro Tab vai para o atalho do conteúdo", async ({ page, browserName }) => {
+  test("primeiro Tab mostra o atalho do conteúdo", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium");
     await page.goto(PT);
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toHaveText(/Ir para o conteúdo/);
+    await expect(page.locator(":focus")).toBeInViewport();
   });
 
   test("Alt+3 leva ao contato e Alt+1 ao conteúdo", async ({ page }) => {
@@ -115,7 +121,7 @@ test.describe("conteúdo", () => {
   test("página em inglês não tem textos em português da interface", async ({ page }) => {
     await page.goto(EN);
     const text = await page.locator("body").innerText();
-    for (const pt of ["Ir para o conteúdo", "Acessibilidade", "Competências", "Projetos na empresa", "Rotina de trabalho", "Contato"]) expect(text).not.toContain(pt);
+    for (const pt of ["Ir para o conteúdo", "Acessibilidade", "Projetos", "Regra", "Trajetória", "Contato", "Conectar"]) expect(text).not.toContain(pt);
   });
 
   test("sem rolagem horizontal", async ({ page }) => {
@@ -124,8 +130,45 @@ test.describe("conteúdo", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
-  test("player começa sem som e o botão ativa o som", async ({ page }) => {
+  test("trocar o idioma mantém a página", async ({ page }) => {
+    await page.goto("/pt-BR/projetos/ofix");
+    if (await page.getByRole("button", { name: "Abrir menu" }).isVisible()) await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.getByRole("button", { name: "EN, English" }).click();
+    await expect(page).toHaveURL(/\/en\/work\/ofix$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("without an account");
+  });
+
+  test("da página inicial ao projeto, à lista e ao contato", async ({ page }) => {
     await page.goto(PT);
+    await page.getByRole("link", { name: /^Acessa Evento/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("internet do pavilhão");
+    await page.getByRole("link", { name: "Todos os projetos" }).click();
+    await expect(page.locator("#projetos")).toBeInViewport();
+    await expect(page.locator("#contato").getByRole("link", { name: /LinkedIn/ })).toHaveCount(1);
+  });
+
+  test("o menu do celular fecha com Esc e devolve o foco", async ({ page, isMobile }) => {
+    test.skip(!isMobile);
+    await page.goto(PT);
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await expect(page.locator("#menu-movel")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#menu-movel")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
+  });
+
+  test("endereço oficial é o do site e a marca antiga não aparece", async ({ page }) => {
+    await page.goto("/en/work/fidc");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/work\/fidc$/);
+    for (const path of PAGES) {
+      await page.goto(path);
+      expect(await page.locator("body").innerText()).not.toMatch(/nexatech/i);
+      expect(await page.locator('link[rel="canonical"]').getAttribute("href")).not.toMatch(/nexatech/i);
+    }
+  });
+
+  test("player começa sem som e o botão ativa o som", async ({ page }) => {
+    await page.goto("/pt-BR/sobre");
     const btn = page.getByRole("button", { name: "Ouvir com som" }).first();
     await btn.scrollIntoViewIfNeeded();
     await btn.click();

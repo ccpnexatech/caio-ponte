@@ -1,8 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame } from "remotion";
-import { K, MONO, SANS, SERIF } from "./tokens";
+import { K, MONO, SANS, DISPLAY } from "./tokens";
 import { Grain, Letterbox, MaskLine, Pop, Rule, clamp, useIn } from "./motion";
-import { AgendaScreen, AppScreen, Browser, Callout, JsonScreen, OrdersScreen, Phone, Rise, ShotScreen } from "./devices";
+import { AppScreen } from "./app-screen";
+import { Browser, Callout, JsonScreen, Phone, Rise, ShotScreen } from "./devices";
 import { CodeCard } from "./code";
 import { KT } from "./i18n";
 import { AT } from "../timeline";
@@ -28,9 +29,9 @@ export const Slate: React.FC<{ kicker: string; title: string; meta: string }> = 
   return (
     <Paper dark>
       <AbsoluteFill style={{ padding: "0 120px", justifyContent: "center", transform: `scale(${zoom})` }}>
-        <Kicker at={8} color="#F08A4B">{kicker}</Kicker>
-        <MaskLine at={16} style={{ marginTop: 26 }}><div style={{ fontFamily: SERIF, fontSize: 118, lineHeight: 0.95, letterSpacing: -2 }}>{title}</div></MaskLine>
-        <div style={{ marginTop: 34 }}><Rule at={34} color="#F08A4B" width={160} /></div>
+        <Kicker at={8} color={K.glow}>{kicker}</Kicker>
+        <MaskLine at={16} style={{ marginTop: 26 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 112, lineHeight: 1.14, letterSpacing: -2 }}>{title}</div></MaskLine>
+        <div style={{ marginTop: 34 }}><Rule at={34} color={K.glow} width={160} /></div>
         <MaskLine at={40} style={{ marginTop: 20 }}><div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.14em", color: K.stageMuted }}>{meta}</div></MaskLine>
       </AbsoluteFill>
       <Letterbox size={0.09} color="#000" />
@@ -46,11 +47,11 @@ export const Portrait: React.FC<{ photo: string; caption: string; sub: string; t
   return (
     <Paper>
       <div style={{ position: "absolute", left: 130, top: 90, width: 440, height: 540, border: `12px solid #fff`, boxShadow: `22px 26px 0 ${K.line}`, overflow: "hidden", transform: `rotate(${-1.5 * t}deg)`, opacity: t }}>
-        <Img src={photo} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${kb})`, filter: "sepia(.12) contrast(1.04)" }} />
+        <Img src={photo} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${kb})` }} />
       </div>
       <div style={{ position: "absolute", left: 660, right: 110, top: 220 }}>
         <Kicker at={14}>{tag}</Kicker>
-        <MaskLine at={20} style={{ marginTop: 22 }}><div style={{ fontFamily: SERIF, fontSize: 66, lineHeight: 1.02 }}>{caption}</div></MaskLine>
+        <MaskLine at={20} style={{ marginTop: 22 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 66, lineHeight: 1.02 }}>{caption}</div></MaskLine>
         <MaskLine at={32} style={{ marginTop: 22 }}><div style={{ fontSize: 26, color: K.muted, lineHeight: 1.35 }}>{sub}</div></MaskLine>
       </div>
     </Paper>
@@ -62,10 +63,10 @@ export const ChapterCard: React.FC<{ n: string; title: string; lede: string; yea
   const t = useIn(0, 30);
   return (
     <Paper>
-      <div style={{ position: "absolute", right: 70, top: -40, fontFamily: SERIF, fontSize: 520, lineHeight: 1, color: "transparent", WebkitTextStroke: `2px ${K.line}`, transform: `translateY(${(1 - t) * 40}px)` }}>{n}</div>
+      <div style={{ position: "absolute", right: 70, top: -40, fontFamily: DISPLAY, fontWeight: 600, fontSize: 520, lineHeight: 1, color: "transparent", WebkitTextStroke: `2px ${K.line}`, transform: `translateY(${(1 - t) * 40}px)` }}>{n}</div>
       <AbsoluteFill style={{ padding: "0 130px", justifyContent: "flex-end", paddingBottom: 130 }}>
-        <Kicker at={6}>{KT[lang].chapter} {n} — {years}</Kicker>
-        <MaskLine at={12} style={{ marginTop: 20 }}><div style={{ fontFamily: SERIF, fontSize: 104, lineHeight: 0.98, letterSpacing: -1.5 }}>{title}</div></MaskLine>
+        <Kicker at={6}>{KT[lang].chapter} {n}, {years}</Kicker>
+        <MaskLine at={12} style={{ marginTop: 20 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 92, lineHeight: 1.24, letterSpacing: -1.5 }}>{title}</div></MaskLine>
         <MaskLine at={26} style={{ marginTop: 22 }}><div style={{ fontSize: 30, color: K.muted }}>{lede}</div></MaskLine>
       </AbsoluteFill>
     </Paper>
@@ -85,7 +86,7 @@ export const ProcessMap: React.FC<{ steps: string[]; title: string }> = ({ steps
           return (
             <React.Fragment key={s}>
               <Pop at={at}><div style={{ padding: "22px 26px", borderRadius: 16, background: i === steps.length - 1 ? K.ink : "#fff", color: i === steps.length - 1 ? K.paper : K.ink, border: `1.5px solid ${K.ink}`, fontSize: 26, fontWeight: 700, minWidth: 180, textAlign: "center" }}>
-                <div style={{ fontFamily: MONO, fontSize: 14, color: i === steps.length - 1 ? "#F08A4B" : K.accent, marginBottom: 6 }}>0{i + 1}</div>{s}
+                <div style={{ fontFamily: MONO, fontSize: 14, color: i === steps.length - 1 ? K.glow : K.accent, marginBottom: 6 }}>0{i + 1}</div>{s}
               </div></Pop>
               {i < steps.length - 1 && <div style={{ flex: 1, height: 2, margin: "0 14px", background: `repeating-linear-gradient(90deg, ${K.ink} 0 10px, transparent 10px 18px)`, transformOrigin: "left", transform: `scaleX(${line})` }} />}
             </React.Fragment>
@@ -100,9 +101,9 @@ export const ProcessMap: React.FC<{ steps: string[]; title: string }> = ({ steps
 export const Quote: React.FC<{ text: string; by: string }> = ({ text, by }) => (
   <Paper dark>
     <AbsoluteFill style={{ padding: "0 180px", justifyContent: "center", textAlign: "center", alignItems: "center" }}>
-      <Pop at={0}><QuoteIcon size={72} color="#F08A4B" strokeWidth={1.5} style={{ marginBottom: 24 }} /></Pop>
-      <MaskLine at={8}><div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 70, lineHeight: 1.12 }}>{text}</div></MaskLine>
-      <MaskLine at={28} style={{ marginTop: 34 }}><div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.14em", color: K.stageMuted }}>— {by}</div></MaskLine>
+      <Pop at={0}><QuoteIcon size={72} color={K.glow} strokeWidth={1.5} style={{ marginBottom: 24 }} /></Pop>
+      <MaskLine at={8}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 70, lineHeight: 1.12 }}>{text}</div></MaskLine>
+      <MaskLine at={28} style={{ marginTop: 34 }}><div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.14em", color: K.stageMuted }}>{by}</div></MaskLine>
     </AbsoluteFill>
   </Paper>
 );
@@ -110,6 +111,7 @@ export const Quote: React.FC<{ text: string; by: string }> = ({ text, by }) => (
 /** Capturas reais por estudo de caso (public/casos), na ordem das anotações. */
 const SHOTS: Record<string, string[]> = {
   "acessa-evento": ["casos/acessa-evento/agenda.webp", "casos/acessa-evento/ingresso.webp", "casos/acessa-evento/pode-entrar.webp"],
+  ofix: ["casos/ofix/painel.webp", "casos/ofix/ordem.webp", "casos/ofix/link.webp"],
 };
 
 /** Palco de dispositivo com anotações. */
@@ -117,12 +119,12 @@ export const DeviceStage: React.FC<{ kind: "phone" | "browser"; slug: string; br
   const f = useCurrentFrame();
   const step = Math.floor(interpolate(f, [0, 150], [0, 3], clamp)) % 3;
   const shots = SHOTS[slug];
-  const screen = shots ? <ShotScreen shots={shots} step={step} /> : kind === "phone" ? <AppScreen brand={brand} step={step} lang={lang} /> : slug === "ofix" ? <OrdersScreen lang={lang} /> : slug === "agendaflow" ? <AgendaScreen lang={lang} /> : <JsonScreen />;
+  const screen = shots ? <ShotScreen shots={shots} step={step} /> : kind === "phone" ? <AppScreen brand={brand} step={step} lang={lang} /> : <JsonScreen />;
   return (
     <Paper>
       <div style={{ position: "absolute", left: 110, top: 90, width: 440 }}>
         <Kicker>{KT[lang].backstage}</Kicker>
-        <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: SERIF, fontSize: 64, lineHeight: 1 }}>{title}</div></MaskLine>
+        <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 60, lineHeight: 1.14 }}>{title}</div></MaskLine>
       </div>
       {kind === "phone" ? (
         <div style={{ position: "absolute", left: 860, top: 50 }}><Rise at={6}><Phone>{screen}</Phone></Rise></div>
@@ -166,7 +168,7 @@ export const StepRail: React.FC<{ steps: { k: string; v: string }[]; durations: 
         {steps.map((s, i) => <div key={s.k} style={{ flex: 1, fontFamily: MONO, fontSize: 18, color: i === active ? K.ink : K.muted }}>{String(i + 1).padStart(2, "0")} · {s.k}</div>)}
       </div>
       <AbsoluteFill style={{ padding: "0 110px", justifyContent: "center" }}>
-        <div key={active} style={{ fontFamily: SERIF, fontSize: 52, lineHeight: 1.18, maxWidth: 1060 }}>
+        <div key={active} style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 52, lineHeight: 1.18, maxWidth: 1060 }}>
           <MaskLine at={starts[active] + 4}>{steps[active].v}</MaskLine>
         </div>
       </AbsoluteFill>
@@ -182,7 +184,7 @@ export const Deliver: React.FC<{ photo: string; name: string; role: string; titl
       <div><div style={{ fontWeight: 700, fontSize: 22 }}>{name}</div><div style={{ fontSize: 17, color: K.muted }}>{role}</div></div>
     </div>
     <div style={{ position: "absolute", left: 110, right: 110, top: 200 }}>
-      <MaskLine at={6}><div style={{ fontFamily: SERIF, fontSize: 56, lineHeight: 1.05 }}>{title}</div></MaskLine>
+      <MaskLine at={6}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 56, lineHeight: 1.14 }}>{title}</div></MaskLine>
       <div style={{ marginTop: 40, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>
         {items.map((it, i) => (
           <Pop key={it.h} at={AT.deliverCard(i)}>
@@ -203,7 +205,7 @@ export const Invite: React.FC<{ kicker: string; title: string; points: string[];
   <Paper>
     <AbsoluteFill style={{ padding: "0 130px", justifyContent: "center" }}>
       <Kicker>{kicker}</Kicker>
-      <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.02, maxWidth: 1000 }}>{title}</div></MaskLine>
+      <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 66, lineHeight: 1.14, maxWidth: 1000 }}>{title}</div></MaskLine>
       <div style={{ marginTop: 34, display: "flex", gap: 14, flexWrap: "wrap" }}>
         {points.map((p, i) => <Pop key={p} at={AT.invitePoint(i)}><div style={{ fontSize: 22, padding: "10px 18px", borderRadius: 99, border: `1.5px solid ${K.ink}` }}>{p}</div></Pop>)}
       </div>

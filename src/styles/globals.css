@@ -2,57 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens (RGB) — todos validados em WCAG AA ou superior. Ver design-kit/tokens.json */
+/*
+ * Uma cor principal (HSB 246 50 76) e o resto calculado pela proporção áurea.
+ * Para trocar: node skills/golden-palette/scripts/palette.mjs, do nexa-skills.
+ */
 :root {
-  --paper: 247 243 236;   /* #F7F3EC */
-  --surface: 255 255 255;
-  --ink: 23 20 15;        /* #17140F — 16.6:1 */
-  --muted: 92 86 76;      /* #5C564C — 6.6:1 */
-  --line: 227 220 207;    /* #E3DCCF */
-  --accent: 168 65 10;    /* #A8410A — 5.5:1 */
-  --accent-ink: 255 255 255;
-  --signal: 29 78 216;    /* #1D4ED8 — 6.1:1 */
-  --stage: 18 16 13;      /* palco escuro para dispositivos e código */
-  --stage-ink: 243 238 230;
-  --focus: 29 78 216;
-  --ok: 21 128 61;        /* #15803D — 5.0:1 */
+  --page: 246 246 253;
+  --surface: 253 253 255;
+  --soft: 231 233 251;
+  --line: 215 217 248;
+  --edge: 126 126 150;
+  --ink: 41 37 74;
+  --muted: 89 88 119;
+  --action: 107 97 194;
+  --on-action: 255 255 255;
+  --accent: 242 169 121;
+  --on-accent: 16 14 34;
+  --accent-soft: 253 233 220;
+  --hero: 107 97 194;
+  --on-hero: 255 255 255;
+  --code: 16 14 34;
+  --on-code: 240 241 253;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: 18 16 13;
-  --surface: 29 26 22;
-  --ink: 243 238 230;
-  --muted: 181 172 158;
-  --line: 58 53 46;
-  --accent: 240 138 75;
-  --accent-ink: 18 16 13;
-  --signal: 141 176 255;
-  --stage: 8 7 6;
-  --stage-ink: 243 238 230;
-  --focus: 141 176 255;
-  --ok: 74 222 128;
+  --page: 16 14 34;
+  --surface: 21 19 46;
+  --soft: 27 24 60;
+  --line: 34 30 74;
+  --edge: 129 128 141;
+  --ink: 240 241 253;
+  --muted: 179 179 187;
+  --action: 131 131 224;
+  --on-action: 16 14 34;
+  --accent: 245 179 138;
+  --on-accent: 16 14 34;
+  --accent-soft: 53 42 53;
+  --hero: 60 54 112;
+  --on-hero: 255 255 255;
+  --code: 27 24 60;
+  --on-code: 240 241 253;
   color-scheme: dark;
 }
 
 /* Alto contraste (padrão gov.br): preto, branco e amarelo */
 :root[data-contrast="high"] {
-  --paper: 0 0 0;
+  --page: 0 0 0;
   --surface: 0 0 0;
+  --soft: 0 0 0;
+  --line: 255 255 255;
+  --edge: 255 255 255;
   --ink: 255 255 255;
   --muted: 255 255 255;
-  --line: 255 255 255;
+  --action: 255 230 0;
+  --on-action: 0 0 0;
   --accent: 255 230 0;
-  --accent-ink: 0 0 0;
-  --signal: 255 230 0;
-  --stage: 0 0 0;
-  --stage-ink: 255 255 255;
-  --focus: 255 230 0;
-  --ok: 255 255 255;
+  --on-accent: 0 0 0;
+  --accent-soft: 0 0 0;
+  --hero: 0 0 0;
+  --on-hero: 255 255 255;
+  --code: 0 0 0;
+  --on-code: 255 255 255;
   color-scheme: dark;
 }
 :root[data-contrast="high"] a { text-decoration: underline; }
-:root[data-contrast="high"] img { filter: grayscale(1) contrast(1.2); }
+:root[data-contrast="high"] .panel { outline: 1px solid rgb(var(--line)); }
 
 /* Tamanho de fonte: tudo em rem acompanha */
 :root[data-font="1"] { font-size: 112.5%; }
@@ -61,23 +76,24 @@
 :root[data-font="4"] { font-size: 160%; }
 
 /* Fonte de alta legibilidade (Atkinson Hyperlegible) em todo o site */
-:root[data-legible="on"] body, :root[data-legible="on"] .font-serif, :root[data-legible="on"] .font-mono, :root[data-legible="on"] .display { font-family: var(--font-legible), system-ui, sans-serif !important; }
+:root[data-legible="on"] body, :root[data-legible="on"] h1, :root[data-legible="on"] h2, :root[data-legible="on"] h3, :root[data-legible="on"] .font-display, :root[data-legible="on"] .font-mono { font-family: var(--font-legible), system-ui, sans-serif !important; }
 
 :root[data-underline="on"] a { text-decoration: underline; text-underline-offset: 3px; }
 
 :root[data-spacing="on"] body { letter-spacing: 0.04em; word-spacing: 0.12em; line-height: 1.9; }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-  body { @apply bg-paper text-ink font-sans; }
-  ::selection { background: rgb(var(--accent)); color: rgb(var(--accent-ink)); }
-  :focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 3px; border-radius: 4px; }
-  h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-page text-base text-ink font-sans; line-height: 1.6; }
+  ::selection { background: rgb(var(--action)); color: rgb(var(--on-action)); }
+  :focus-visible { outline: 3px solid rgb(var(--action)); outline-offset: 3px; border-radius: 6px; }
+  .on-hero :focus-visible { outline-color: rgb(var(--on-hero)); }
+  h1, h2, h3 { @apply font-display font-semibold; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
 }
 
 :root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
-  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important; scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -86,12 +102,13 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
-  .kicker { @apply font-mono text-xs uppercase tracking-[0.18em] text-accent; }
-  .display { @apply font-serif font-medium tracking-tight leading-[0.98]; }
-  .card { @apply rounded-2xl border border-line bg-surface; }
-  .btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; }
-  .btn-primary { @apply btn bg-ink text-paper hover:bg-accent hover:text-accent-ink; }
-  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink; }
-  .grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
-  .sr-only-focusable:not(:focus) { @apply sr-only; }
+  .panel { @apply rounded-panel bg-soft; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 text-base font-semibold; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .btn-primary { @apply btn bg-action text-on-action hover:bg-action/90; }
+  .btn-quiet { @apply btn bg-soft text-ink hover:bg-line; }
+  .link { @apply font-semibold text-action underline decoration-action/40 underline-offset-4 hover:decoration-action; }
+
+  /* A tela sobe para dentro do cartão quando a pessoa aponta para o projeto. */
+  .screen { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .group:hover .screen, .group:focus-within .screen { transform: translateY(-10px); }
 }

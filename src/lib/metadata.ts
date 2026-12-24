@@ -1,15 +1,17 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
+import { getPathname } from "@/i18n/navigation";
+import { routing, type Locale } from "@/i18n/routing";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ccpnexatech.com.br";
-const TITLE = "Caio César Ponte — Desenvolvedor Front-End & Mobile";
+const TITLE = "Caio César Ponte, desenvolvedor full-stack, front-end e mobile";
 const DESC =
-  "Portfólio de Caio César Ponte: interfaces web em React e TypeScript, apps em React Native publicados na App Store e Google Play, integrações com APIs REST. Fortaleza, CE.";
+  "Portfólio de Caio César Ponte, desenvolvedor full-stack especialista em front-end e mobile: React, React Native, TypeScript, NestJS e PostgreSQL. Fortaleza, CE.";
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: "%s | Caio Ponte" },
   description: DESC,
-  keywords: ["Caio César Ponte", "Desenvolvedor Front-End", "React Native", "React", "TypeScript", "Next.js", "Mobile", "Fortaleza", "Portfólio", "Remotion"],
+  keywords: ["Caio César Ponte", "Desenvolvedor full-stack", "Desenvolvedor front-end", "React Native", "React", "TypeScript", "Next.js", "Mobile", "Fortaleza", "Portfólio", "Remotion"],
   authors: [{ name: "Caio César Ponte", url: SITE_URL }],
   creator: "Caio César Ponte",
   category: "technology",
@@ -25,5 +27,27 @@ export const baseMetadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/api/og"] },
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL, languages: { "pt-BR": `${SITE_URL}/pt-BR`, en: `${SITE_URL}/en` } },
 };
+
+export type Page = "/" | "/sobre" | { pathname: "/projetos/[slug]"; params: { slug: string } };
+
+const HOME = {
+  "pt-BR": { title: TITLE, description: DESC },
+  en: {
+    title: "Caio César Ponte, full-stack, front-end and mobile developer",
+    description: "Portfolio of Caio César Ponte, full-stack developer specialized in front-end and mobile: React, React Native, TypeScript, NestJS and PostgreSQL. Fortaleza, Brazil.",
+  },
+};
+
+/** Título, descrição, endereço nos dois idiomas e imagem de compartilhamento de uma página. */
+export function pageMetadata(href: Page, locale: Locale, text: { title: string; description: string } = HOME[locale]): Metadata {
+  const at = (l: Locale) => `${SITE_URL}${getPathname({ href, locale: l })}`;
+  const image = `/api/og?title=${encodeURIComponent(text.title)}`;
+  return {
+    title: href === "/" ? { absolute: text.title } : text.title,
+    description: text.description,
+    alternates: { canonical: at(locale), languages: Object.fromEntries(routing.locales.map((l) => [l, at(l)])) },
+    openGraph: { type: "website", siteName: "Caio César Ponte", locale: locale === "pt-BR" ? "pt_BR" : "en_US", url: at(locale), images: [{ url: image, width: 1200, height: 630, alt: text.title }], ...text },
+    twitter: { card: "summary_large_image", images: [image], ...text },
+  };
+}
