@@ -8,7 +8,7 @@ import { CodeCard } from "./code";
 import { KT } from "./i18n";
 import { AT } from "../timeline";
 import type { Lang } from "../../content/profile";
-import { Quote as QuoteIcon, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const Paper: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ children, dark }) => (
   <AbsoluteFill style={{ background: dark ? K.stage : K.paper, color: dark ? K.stageInk : K.ink, fontFamily: SANS }}>
@@ -98,12 +98,12 @@ export const ProcessMap: React.FC<{ steps: string[]; title: string }> = ({ steps
 };
 
 /** Citação de voz em off. */
-export const Quote: React.FC<{ text: string; by: string }> = ({ text, by }) => (
+export const Result: React.FC<{ value: string; text: string; source: string }> = ({ value, text, source }) => (
   <Paper dark>
     <AbsoluteFill style={{ padding: "0 180px", justifyContent: "center", textAlign: "center", alignItems: "center" }}>
-      <Pop at={0}><QuoteIcon size={72} color={K.glow} strokeWidth={1.5} style={{ marginBottom: 24 }} /></Pop>
-      <MaskLine at={8}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 70, lineHeight: 1.12 }}>{text}</div></MaskLine>
-      <MaskLine at={28} style={{ marginTop: 34 }}><div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.14em", color: K.stageMuted }}>{by}</div></MaskLine>
+      <Pop at={0}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 210, lineHeight: 1, letterSpacing: "-0.04em", color: K.glow }}>{value}</div></Pop>
+      <MaskLine at={8} style={{ marginTop: 18 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 52, lineHeight: 1.15 }}>{text}</div></MaskLine>
+      <MaskLine at={28} style={{ marginTop: 30 }}><div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.08em", color: K.stageMuted }}>{source}</div></MaskLine>
     </AbsoluteFill>
   </Paper>
 );

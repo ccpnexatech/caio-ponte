@@ -11,7 +11,7 @@ const OTHERS = ["TransparênciaBR", "Guia de Ativação", "LeadFlow", "Este port
 
 function Card({ item, lang, children, className, note, strong = false, wide = false }: { item: Backstage; lang: Lang; children: React.ReactNode; className?: string; note?: string; strong?: boolean; wide?: boolean }) {
   return (
-    <li className={cn("panel group relative flex flex-col overflow-hidden", strong && "on-hero bg-hero text-on-hero", className)}>
+    <li className={cn("panel rise group relative flex flex-col overflow-hidden", strong && "on-hero bg-hero text-on-hero", className)}>
       <div className={cn("p-6 md:p-8", wide && "lg:max-w-[24rem] lg:pr-0")}>
         <h3>
           <Link href={{ pathname: "/projetos/[slug]", params: { slug: item.slug } }} className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:rounded-panel focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:-outline-offset-4 focus-visible:after:outline-current">
@@ -37,7 +37,7 @@ export function Work({ lang }: { lang: Lang }) {
       <ul className="mt-8 grid gap-4 lg:grid-cols-[repeat(21,minmax(0,1fr))]">
         <Card item={ofix} lang={lang} strong wide className="lg:col-[span_13] lg:min-h-[32rem]">
           <div aria-hidden className="screen -mb-36 mt-auto flex justify-center px-6 lg:absolute lg:bottom-0 lg:left-8 lg:right-0 lg:top-60 lg:mb-0 lg:block lg:px-0">
-            <Shot shot={ofix.shots[1]} lang={lang} decorative sizes="(min-width: 1024px) 740px, 1px" className="hidden w-[46rem] max-w-none lg:block" />
+            <Shot shot={ofix.shots[1]} lang={lang} decorative sizes="740px" className="hidden w-[46rem] max-w-none lg:block" />
             <Shot shot={ofix.shots[0]} lang={lang} decorative sizes="260px" className="w-60 lg:absolute lg:-top-44 lg:right-10 lg:w-56" />
           </div>
         </Card>

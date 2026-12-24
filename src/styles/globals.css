@@ -98,7 +98,24 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .step, .pulse { animation: none; }
 }
+
+@keyframes step-in { from { opacity: 0; transform: translateY(24px) scale(0.94); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+@keyframes rise { from { transform: translateY(40px); } }
+.reading { display: none; }
+@keyframes read { from { transform: scaleX(0); } }
+
+/* Movimento ligado à rolagem: só desloca, nunca esconde. Sem suporte, a página fica parada. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root:not([data-motion="reduced"]) .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    :root:not([data-motion="reduced"]) .fill { animation: read linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    :root:not([data-motion="reduced"]) .reading { display: block; animation: read linear both; animation-timeline: scroll(root); }
+  }
+}
+
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
@@ -107,6 +124,13 @@
   .btn-primary { @apply btn bg-action text-on-action hover:bg-action/90; }
   .btn-quiet { @apply btn bg-soft text-ink hover:bg-line; }
   .link { @apply font-semibold text-action underline decoration-action/40 underline-offset-4 hover:decoration-action; }
+
+  /* A regra chega, vira tela e vai para o ar. */
+  .step { animation: step-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .step-1 { animation-delay: 300ms; }
+  .step-2 { animation-delay: 750ms; }
+  .step-3 { animation-delay: 1200ms; }
+  .pulse { animation: pulse 2.4s ease-out 2s 3; }
 
   /* A tela sobe para dentro do cartão quando a pessoa aponta para o projeto. */
   .screen { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }

@@ -8,7 +8,7 @@ export function Method({ lang }: { lang: Lang }) {
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {METHOD.map(({ title, text }, index) => (
             <li key={title.pt}>
-              <span aria-hidden className="block h-1.5 rounded-full bg-line"><span className="block h-full rounded-full bg-action" style={{ width: `${(index + 1) * 25}%` }} /></span>
+              <span aria-hidden className="block h-1.5 rounded-full bg-line"><span className="fill block h-full origin-left rounded-full bg-action" style={{ width: `${(index + 1) * 25}%` }} /></span>
               <h3 className="mt-5 text-xl">{pick(title, lang)}</h3>
               <p className="mt-2 text-muted">{pick(text, lang)}</p>
             </li>
