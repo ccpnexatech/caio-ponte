@@ -15,6 +15,7 @@ test.describe("som dos vídeos", () => {
   for (const [path, file] of [["/pt-BR/sobre", "documentario.mp3"], ...BACKSTAGE.map(({ slug }) => [`/pt-BR/projetos/${slug}`, `bastidores-${slug}.mp3`])]) {
     test(`${path} toca a própria trilha, pausa fora da tela e volta`, async ({ page }) => {
       await page.goto(path);
+      await page.getByRole("region", { name: /^Vídeo/ }).scrollIntoViewIfNeeded();
       const button = page.getByRole("button", { name: "Ouvir com som" });
       await button.scrollIntoViewIfNeeded();
       expect(await audible(page)).toEqual([]);
