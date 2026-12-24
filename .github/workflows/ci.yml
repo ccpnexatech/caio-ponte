@@ -34,7 +34,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://ccpnexatech.com.br
+          NEXT_PUBLIC_SITE_URL: https://caio-ponte.vercel.app
           NEXT_TELEMETRY_DISABLED: 1
 
   e2e:

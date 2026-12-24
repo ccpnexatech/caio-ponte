@@ -1,6 +1,6 @@
+import { SITE_URL } from "@/lib/site";
 import { PROFILE } from "@/content/profile";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ccpnexatech.com.br";
 
 export function personSchema() {
   return {
@@ -12,7 +12,7 @@ export function personSchema() {
     image: `${SITE_URL}${PROFILE.photo}`,
     address: { "@type": "PostalAddress", addressLocality: "Fortaleza", addressRegion: "CE", addressCountry: "BR" },
     worksFor: { "@type": "Organization", name: "Itarget Tecnologia" },
-    knowsAbout: ["React", "React Native", "TypeScript", "Next.js", "APIs REST", "Firebase"],
+    knowsAbout: ["React", "React Native", "TypeScript", "Next.js", "NestJS", "PostgreSQL", "APIs REST", "Firebase"],
     knowsLanguage: ["pt-BR", "en"],
     sameAs: [PROFILE.linkedin, PROFILE.github],
   };
@@ -23,7 +23,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     url: SITE_URL,
-    name: `${PROFILE.name} — Portfólio`,
+    name: `${PROFILE.name}, portfólio`,
     inLanguage: ["pt-BR", "en"],
   };
 }

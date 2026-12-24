@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { MotionConfig } from "framer-motion";
 
 export type Contrast = "normal" | "high" | "dark";
 export type Prefs = {
@@ -71,7 +70,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <PrefsCtx.Provider value={{ prefs, set, reset, reducedMotion }}>
-      <MotionConfig reducedMotion={reducedMotion ? "always" : "never"}>{children}</MotionConfig>
+      {children}
     </PrefsCtx.Provider>
   );
 }

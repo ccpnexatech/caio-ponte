@@ -1,52 +1,62 @@
 "use client";
 
-import { useState } from "react";
-import { useLocale } from "next-intl";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import type { Lang } from "@/content/profile";
+import { Link, usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { LocaleSwitcher } from "./locale-switcher";
 
-const NAV = {
-  pt: [["#entrego", "O que entrego"], ["#bastidores", "Bastidores"], ["#capitulos", "Trajetória"], ["#metricas", "Métricas"], ["#projetos", "Projetos"]],
-  en: [["#entrego", "What I deliver"], ["#bastidores", "Backstage"], ["#capitulos", "Path"], ["#metricas", "Metrics"], ["#projetos", "Projects"]],
+const T = {
+  pt: { menu: "Menu principal", open: "Abrir menu", close: "Fechar menu", work: "Projetos", about: "Sobre", contact: "Contato" },
+  en: { menu: "Main menu", open: "Open menu", close: "Close menu", work: "Projects", about: "About", contact: "Contact" },
 };
 
-export function Header() {
-  const locale = useLocale();
-  const lang = locale === "en" ? "en" : "pt";
+export function Header({ lang }: { lang: Lang }) {
+  const t = T[lang];
+  const path = usePathname();
   const [open, setOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  const opener = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      opener.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const item = (active: boolean) => cn("flex min-h-11 items-center rounded-control px-4 font-medium hover:bg-soft", active ? "bg-soft text-ink" : "text-muted");
+  const close = () => setOpen(false);
+  const links = (
+    <>
+      <li><Link href={{ pathname: "/", hash: "projetos" }} onClick={close} aria-current={path.startsWith("/projetos") ? "true" : undefined} className={item(path.startsWith("/projetos"))}>{t.work}</Link></li>
+      <li><Link href="/sobre" onClick={close} aria-current={path === "/sobre" ? "page" : undefined} className={item(path === "/sobre")}>{t.about}</Link></li>
+      <li><a href="#contato" onClick={close} className={item(false)}>{t.contact}</a></li>
+    </>
+  );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
-      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" aria-hidden />
+    <header className="sticky top-0 z-50 bg-page/95 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href={`/${locale}`} className="font-serif text-xl">Caio Ponte</Link>
-        <nav id="menu" tabIndex={-1} aria-label={lang === "pt" ? "Menu principal" : "Main menu"} className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {NAV[lang].map(([href, label]) => (
-              <li key={href}><a href={href} className="rounded-full px-3 py-2 text-sm font-medium text-muted hover:text-ink">{label}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-3">
-          <LocaleSwitcher className="hidden sm:flex" />
-          <a href="#contato" className="btn-primary hidden sm:inline-flex">{lang === "pt" ? "Contato" : "Contact"}</a>
-          <button type="button" className="rounded-full p-2 md:hidden" aria-expanded={open} aria-controls="menu-movel" aria-label={open ? (lang === "pt" ? "Fechar menu" : "Close menu") : (lang === "pt" ? "Abrir menu" : "Open menu")} onClick={() => setOpen((v) => !v)}>
+        <Link href="/" className="font-display text-xl font-semibold tracking-tight">Caio Ponte</Link>
+        <nav id="menu" tabIndex={-1} aria-label={t.menu} className="outline-none">
+          <ul className="hidden items-center gap-1 md:flex">{links}<li className="ml-2"><LocaleSwitcher /></li></ul>
+          <button ref={opener} type="button" aria-expanded={open} aria-controls="menu-movel" aria-label={open ? t.close : t.open} onClick={() => setOpen((v) => !v)} className="-mr-3 grid size-11 place-items-center rounded-control md:hidden">
             {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </button>
-        </div>
-      </div>
-      {open && (
-        <nav id="menu-movel" aria-label={lang === "pt" ? "Menu" : "Menu"} className="border-t border-line md:hidden">
-          <ul className="wrap flex flex-col py-3">
-            {NAV[lang].map(([href, label]) => <li key={href}><a href={href} onClick={() => setOpen(false)} className="block py-3 text-base font-medium">{label}</a></li>)}
-            <li className="pt-2"><LocaleSwitcher /></li>
-          </ul>
+          {open && (
+            <ul id="menu-movel" className="absolute inset-x-0 top-full space-y-1 bg-page px-3 pb-5 pt-1 shadow-[0_32px_48px_-24px_rgb(16_14_34/0.35)] md:hidden">
+              {links}
+              <li className="px-2 pt-2"><LocaleSwitcher /></li>
+            </ul>
+          )}
         </nav>
-      )}
+      </div>
     </header>
   );
 }
