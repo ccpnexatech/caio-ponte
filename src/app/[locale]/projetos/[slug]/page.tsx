@@ -14,8 +14,8 @@ import { pageMetadata } from "@/lib/metadata";
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 const T = {
-  pt: { back: "Todos os projetos", demo: "Abrir a demo", code: "Ver no GitHub", problem: "O problema", rules: "As regras", decision: "A decisão técnica", implemented: "A regra no código", marked: "A linha marcada aplica a regra.", outcome: "O resultado", video: "O projeto em vídeo", next: "Próximo projeto", batch: "Caso de homologação do repositório, com dados de teste." },
-  en: { back: "All projects", demo: "Open the demo", code: "View on GitHub", problem: "The problem", rules: "The rules", decision: "The technical decision", implemented: "The rule in the code", marked: "The marked line applies the rule.", outcome: "The outcome", video: "The project on video", next: "Next project", batch: "Acceptance case from the repository, with test data." },
+  pt: { back: "Todos os projetos", demo: "Abrir a demo", site: "Abrir o site", code: "Ver no GitHub", problem: "O problema", rules: "As regras", decision: "A decisão técnica", implemented: "A regra no código", marked: "A linha marcada aplica a regra.", outcome: "O resultado", video: "O projeto em vídeo", next: "Próximo projeto", batch: "Caso de homologação do repositório, com dados de teste." },
+  en: { back: "All projects", demo: "Open the demo", site: "Open the website", code: "View on GitHub", problem: "The problem", rules: "The rules", decision: "The technical decision", implemented: "The rule in the code", marked: "The marked line applies the rule.", outcome: "The outcome", video: "The project on video", next: "Next project", batch: "Acceptance case from the repository, with test data." },
 };
 
 export const dynamicParams = false;
@@ -87,7 +87,7 @@ export default async function CasePage({ params }: Props) {
         <p className="mt-5 text-muted">{pick(item.kind, lang)}<span className="block">{item.stack.join(", ")}</span></p>
         {(item.demo || item.url) && (
           <div className="mt-6 flex flex-wrap gap-3">
-            {item.demo && <a href={item.demo} rel="noopener noreferrer" className="btn-primary">{t.demo}</a>}
+            {item.demo && <a href={item.demo} rel="noopener noreferrer" className="btn-primary">{item.relation ? t.site : t.demo}</a>}
             {item.url && <a href={item.url} rel="noopener noreferrer" className={item.demo ? "btn-quiet" : "btn-primary"}>{t.code}</a>}
           </div>
         )}

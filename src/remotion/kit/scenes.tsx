@@ -110,6 +110,7 @@ export const Result: React.FC<{ value: string; text: string; source: string }> =
 
 /** Capturas reais por estudo de caso (public/casos), na ordem das anotações. */
 const SHOTS: Record<string, string[]> = {
+  "academia-cearense-de-cinema": ["casos/academia/inicio.webp", "casos/academia/filmoteca.webp", "casos/academia/alto-contraste.webp"],
   "acessa-evento": ["casos/acessa-evento/agenda.webp", "casos/acessa-evento/ingresso.webp", "casos/acessa-evento/pode-entrar.webp"],
   ofix: ["casos/ofix/painel.webp", "casos/ofix/ordem.webp", "casos/ofix/link.webp"],
 };
@@ -124,7 +125,7 @@ export const DeviceStage: React.FC<{ kind: "phone" | "browser"; slug: string; br
     <Paper>
       <div style={{ position: "absolute", left: 110, top: 90, width: 440 }}>
         <Kicker>{KT[lang].backstage}</Kicker>
-        <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 60, lineHeight: 1.14 }}>{title}</div></MaskLine>
+        <MaskLine at={6} style={{ marginTop: 18 }}><div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: title.length > 24 ? 44 : 60, lineHeight: 1.14 }}>{title}</div></MaskLine>
       </div>
       {kind === "phone" ? (
         <div style={{ position: "absolute", left: 860, top: 50 }}><Rise at={6}><Phone>{screen}</Phone></Rise></div>

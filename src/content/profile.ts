@@ -105,6 +105,8 @@ export type Backstage = {
   /** A regra que deu origem ao projeto, em uma frase. Abre o cartão e a página dele. */
   rule: L;
   shots: Shot[];
+  /** Trabalho com cliente ou empresa: qual é a relação. Projeto próprio fica sem. */
+  relation?: L;
   kind: L;
   device: "phone" | "browser";
   color: string;
@@ -120,6 +122,65 @@ export type Backstage = {
 };
 
 export const BACKSTAGE: Backstage[] = [
+  {
+    slug: "academia-cearense-de-cinema",
+    name: "Academia Cearense de Cinema",
+    rule: { pt: "Publicação com erro não vai ao ar.", en: "A post with errors never goes live." },
+    shots: [
+      { src: "/casos/academia/inicio.webp", width: 1280, height: 860, alt: { pt: "Página inicial do site da Academia Cearense de Cinema, com o emblema dentro de um quadro de película", en: "Home page of the Academia Cearense de Cinema website, with its emblem inside a film frame" } },
+      { src: "/casos/academia/filmoteca.webp", width: 1280, height: 860, alt: { pt: "Filmoteca com 199 filmes e busca por título ou direção", en: "Film library with 199 films and search by title or director" } },
+      { src: "/casos/academia/alto-contraste.webp", width: 1280, height: 860, alt: { pt: "A mesma página inicial em alto contraste, preta e amarela", en: "The same home page in high contrast, black and yellow" } },
+      { src: "/casos/academia/celular.webp", width: 780, height: 1328, alt: { pt: "Página inicial do site da Academia no celular", en: "Home page of the Academia website on a phone" } },
+    ],
+    relation: { pt: "Cliente", en: "Client" },
+    kind: { pt: "Cliente · site no ar · código privado", en: "Client · live website · private code" },
+    device: "browser",
+    color: "#6B61C2",
+    demo: "https://www.academiacearensedecinema.com.br",
+    ask: {
+      pt: "A Academia promove sessões, debates e livros sobre cinema. O site precisa ser a fonte oficial, sem depender do Instagram, e receber uma publicação nova sem ninguém abrir o código.",
+      en: "The Academia runs film screenings, debates and books. The website has to be the official source, without depending on Instagram, and take a new post without anyone opening the code.",
+    },
+    rules: [
+      { pt: "Sem data, sem resumo ou com imagem sem descrição, a publicação não vai ao ar.", en: "With no date, no summary or an image without a description, the post doesn't go live." },
+      { pt: "Publicar é preencher um formulário. Ele vira uma prévia, que só entra no site depois da revisão.", en: "Publishing means filling in a form. It becomes a preview that only reaches the site after review." },
+      { pt: "O site serve a mais gente: atalhos de teclado, alto contraste, texto maior, pausa das animações e Libras.", en: "The site serves more people: keyboard shortcuts, high contrast, larger text, paused animations and Brazilian Sign Language." },
+    ],
+    decision: {
+      pt: "Guardar as publicações em arquivos de texto, com histórico, em vez de manter um painel com banco de dados. O formulário do GitHub gera o arquivo e abre o pedido de revisão, e a Vercel mostra a prévia. O PostgreSQL fica para o fórum e os comentários.",
+      en: "Keep posts as text files with history instead of maintaining an admin panel with a database. A GitHub form generates the file and opens the review request, and Vercel shows the preview. PostgreSQL is used for the forum and comments.",
+    },
+    code: {
+      file: "scripts/checar-conteudo.mjs",
+      lang: "js",
+      real: false,
+      focus: 9,
+      note: { pt: "Trecho resumido do verificador. O repositório do cliente é privado.", en: "Shortened excerpt of the checker. The client's repository is private." },
+      src: `for (const { arquivo, dados, texto } of publicacoes) {
+  const erro = (motivo) => erros.push(\`\${arquivo}: \${motivo}\`)
+
+  if (!dados.titulo) erro('falta o título')
+  if (!FORMATO_DATA.test(dados.data)) erro('a data deve ser AAAA-MM-DD')
+  if (!dados.resumo?.length) erro('falta o resumo')
+  if (!texto.trim()) erro('o texto está vazio')
+  for (const imagem of dados.imagens ?? []) {
+    if (!imagem.alt) erro(\`a imagem \${imagem.src} está sem descrição\`)
+  }
+}
+
+process.exit(erros.length ? 1 : 0) // com erro, o site não é publicado`,
+    },
+    callouts: [
+      { pt: "Endereço oficial, sem depender de rede social", en: "Official address, not tied to social media" },
+      { pt: "Filmoteca com busca", en: "Searchable film library" },
+      { pt: "Alto contraste em todas as páginas", en: "High contrast on every page" },
+    ],
+    outcome: {
+      pt: "No ar em endereço próprio. Em dezembro de 2026, o site tinha 40 publicações, 199 filmes na filmoteca, 4 jogos e um fórum.",
+      en: "Live on its own domain. In December 2026 the site had 40 posts, 199 films in the library, 4 games and a forum.",
+    },
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "GitHub Actions", "Vercel"],
+  },
   {
     slug: "acessa-evento",
     name: "Acessa Evento",
@@ -180,7 +241,8 @@ export function avaliarLeitura(texto: string, pacote: Pacote, verificador: Verif
     name: "Apps white-label",
     rule: { pt: "Um código só, um aplicativo para cada cliente.", en: "One codebase, one app for each client." },
     shots: [],
-    kind: { pt: "Itarget Tecnologia · código privado", en: "Itarget Tecnologia · private code" },
+    relation: { pt: "Itarget Tecnologia, onde trabalho", en: "Itarget Tecnologia, where I work" },
+    kind: { pt: "Itarget Tecnologia, empresa onde trabalho · apps usados por clientes dela · código privado", en: "Itarget Tecnologia, the company I work for · apps used by its clients · private code" },
     device: "phone",
     color: "#6B61C2",
     ask: {
@@ -222,7 +284,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<{ da
       { pt: "Carregamento e erro tratados em toda tela", en: "Loading and error handled on every screen" },
       { pt: "Eventos no Firebase, sessões no Clarity", en: "Events in Firebase, sessions in Clarity" },
     ],
-    outcome: { pt: "Apps publicados na App Store e no Google Play; migração concluída sem interrupção para os usuários.", en: "Apps live on the App Store and Google Play; migration completed without interrupting users." },
+    outcome: { pt: "21 apps de clientes na App Store e no Google Play. A migração terminou sem interrupção para os usuários.", en: "21 client apps on the App Store and Google Play. The migration finished without interrupting users." },
     stack: ["React Native", "TypeScript", "REST", "Firebase", "Clarity"],
   },
   {
@@ -351,6 +413,7 @@ export const COMPANY_WORK: CompanyWork[] = [
 // ---------- Projetos independentes ----------
 export type Project = { name: string; desc: L; stack: string; url?: string; status: L };
 export const ALL_PROJECTS: Project[] = [
+  { name: "Academia Cearense de Cinema", desc: { pt: "Site oficial da entidade, com publicações, filmoteca e fórum", en: "The organization's official website, with posts, a film library and a forum" }, stack: "Next.js · TypeScript · PostgreSQL", url: "https://www.academiacearensedecinema.com.br", status: { pt: "Cliente, no ar", en: "Client, live" } },
   { name: "Acessa Evento", desc: { pt: "App de eventos acessível: ingresso e check-in por QR sem internet, acessibilidade verificada em código", en: "Accessible events app: offline QR ticket and check-in, accessibility verified in code" }, stack: "Expo · Node.js · PostgreSQL", url: "https://github.com/ccpnexatech/acessa-evento", status: { pt: "Código aberto · MIT", en: "Open source · MIT" } },
   { name: "OFIX", desc: { pt: "SaaS multi-tenant de ordens de serviço, com demo pública", en: "Multi-tenant service-order SaaS with public demo" }, stack: "Next.js · NestJS · Prisma · PostgreSQL", url: "https://github.com/ccpnexatech/ofix", status: { pt: "Publicado", en: "Live" } },
   { name: "FIDC · Onboarding de cedentes", desc: { pt: "Do discovery à API homologada, com regras ligadas à CVM 175", en: "From discovery to an approved API, with rules tied to CVM 175" }, stack: "NestJS · OpenAPI · SQL · Newman", url: "https://github.com/ccpnexatech/fidc-onboarding-cedente", status: { pt: "Em andamento", en: "In progress" } },
